@@ -210,6 +210,15 @@ This applies to every session, independent of which skill/task is active:
 - Be direct and concise. No filler, no flattery, no repeating back what was
   already said.
 
+## Session continuity
+
+Read [PROJECT_STATUS.md](PROJECT_STATUS.md) right after this file, every
+session — it holds current build state, the next step, and a short
+decisions log (one line + why, not a chat transcript). Update it, by
+overwriting the relevant section rather than appending to it, whenever
+build state changes or a non-obvious decision gets made. Detailed history
+of what changed and when lives in `git log`, not in this file.
+
 ## Working conventions
 
 - Keep this file and `AGENTS.md` in sync — they carry the same rules for
