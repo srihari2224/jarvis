@@ -84,6 +84,64 @@ Multipart form with two fields:
 { "paper_id": "p1", "status": "indexing", "error": null }
 ```
 
+### POST /api/ask/stream
+
+The chat uses this endpoint. It answers like `POST /api/ask`, but reports
+what the backend is doing while it works, as server-sent events.
+
+Request body (JSON):
+
+```json
+{
+  "question": "What datasets does it use?",
+  "paper_ids": ["p1"],
+  "history": [{ "question": "What method does the hybrid retrieval paper propose?", "answer": "The paper proposes ... [1]" }]
+}
+```
+
+- `paper_ids` is optional; same meaning as for `POST /api/ask` below. The
+  chat sends it when the user limits a question with the "Papers" button
+  (one or more IDs), and Compare sends the two compared papers.
+- `history` is optional: the last finished questions and answers of the same
+  chat, oldest first, at most 3. Use it for follow-ups such as "What about its
+  limitations?". Answers in `history` still contain `[n]` markers from their
+  own response; those numbers do not carry over to the new answer.
+
+Response: `Content-Type: text/event-stream`. Each event is one `data:` line
+with JSON, followed by a blank line:
+
+```
+data: {"type":"step","step":"searching","detail":"20 passages found"}
+
+data: {"type":"step","step":"comparing","detail":"Kept the best 3"}
+
+data: {"type":"done","result":{ ...same JSON as the POST /api/ask response... }}
+```
+
+or, if something goes wrong after the stream has started:
+
+```
+data: {"type":"error","detail":"message shown to the user"}
+```
+
+- `step` is one of `thinking`, `searching`, `notes`, `comparing`, `writing`,
+  `checking`. The UI shows them as "Thinking", "Searching the papers",
+  "Reading related notes", "Comparing passages", "Analyzing and writing the
+  answer" and "Checking citations", with the seconds passed. Send a step only
+  when that work really starts; the UI never moves through steps on its own.
+  Until the first event it shows "Thinking". `detail` is optional (`null` or
+  left out) and appears in the "Answered in 8s" details.
+- Send exactly one `done` or `error` event, then close the stream. A stream
+  that ends without either is shown as an error.
+- Errors before the stream starts (bad request, unknown paper) should be a
+  normal 4xx/5xx JSON response with `detail`, as everywhere else.
+- The user can press Stop; the browser then closes the connection. Please
+  stop working on that question when the client disconnects.
+- Lines starting with `:` (comments, e.g. keep-alives) are ignored. Turn off
+  response buffering in any proxy, or the steps arrive all at once.
+- If this endpoint does not exist (404), the frontend falls back to
+  `POST /api/ask` with the same body and shows only "Thinking" while waiting.
+
 ### POST /api/ask
 
 Request body (JSON):
@@ -92,8 +150,7 @@ Request body (JSON):
 { "question": "What method does the paper propose?" }
 ```
 
-or, to search only some papers (used by "Ask about these two papers" on the
-Compare page):
+or, to search only some papers:
 
 ```json
 { "question": "Which datasets do they use?", "paper_ids": ["p1", "p2"] }
@@ -101,8 +158,9 @@ Compare page):
 
 - Without `paper_ids`, search every ready paper the user can see (their own
   and the global papers).
-- With `paper_ids`, search only those papers. The frontend currently always
-  sends two IDs here.
+- With `paper_ids`, search only those papers (one or more IDs).
+- The frontend only calls this as a fallback for `POST /api/ask/stream`, and
+  then also sends `history` (see above). It may be ignored here.
 
 Response:
 
@@ -126,10 +184,13 @@ Response:
   contain enough evidence for this." above the answer. `answer` may be an
   empty string in that case.
 - `steps` is what actually happened for this question, in order. The
-  frontend shows it next to the answer once the response arrives. It never
-  shows steps while waiting, so please report real work here, not a fixed
+  frontend shows it in the "Answered in 8s" details only when no step events
+  were received (the fallback), so please report real work here, not a fixed
   list. `name` is required; `detail` is optional (use `null` or leave it
   out). An empty list or a missing `steps` is allowed.
+- A citation whose `label` starts with "Figure" is treated as a figure: the
+  frontend loads its source and shows `image_url` with `caption` under the
+  answer.
 
 ### GET /api/sources/{chunk_id}
 

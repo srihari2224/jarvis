@@ -16,11 +16,6 @@ const INK = (a) => `rgba(0,0,0,${a})`;
 const HOT = (a) => `rgba(255,0,0,${a})`;
 
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-const lerp = (a, b, t) => a + (b - a) * t;
-const smooth = (a, b, v) => {
-  const x = clamp((v - a) / (b - a));
-  return x * x * (3 - 2 * x);
-};
 
 const rr = (g, x, y, w, h, r) => {
   g.beginPath();
@@ -53,7 +48,7 @@ const wipe = (g, fn) => {
   g.globalCompositeOperation = 'source-over';
 };
 
-// The six drawings from the reference.
+// The drawings used by the app (from the reference).
 const ART = {
   chunk(g, W, H, t) {
     const o = (1 - Math.cos(t * 1.1)) / 2;
@@ -94,63 +89,6 @@ const ART = {
         }
       }
     }
-  },
-
-  embed(g, W, H, t) {
-    const n = 15;
-    const bw = 4;
-    const s = 6;
-    const x0 = (W - n * s) / 2;
-    const m = H * 0.5;
-    for (let i = 0; i < n; i++) {
-      const v = Math.sin(i * 1.7 + t * 0.9) * 0.5 + Math.sin(i * 0.63 - t * 0.6) * 0.5;
-      const h = Math.max(2, Math.abs(v) * H * 0.38 + 2);
-      const hot = i === 10;
-      const y = v > 0 ? m - h : m;
-      const q = g.createLinearGradient(0, y, 0, y + h);
-      const f = hot ? HOT : INK;
-      q.addColorStop(0, f(v > 0 ? 1 : 0.3));
-      q.addColorStop(1, f(v > 0 ? 0.3 : 1));
-      g.fillStyle = q;
-      g.fillRect(x0 + i * s, y, bw, h);
-    }
-    g.fillStyle = INK(1);
-    g.fillRect(x0 - 5, m | 0, n * s + 8, 1);
-  },
-
-  index(g, W, H, t) {
-    const clusters = [
-      [0.27, 0.36, 9],
-      [0.7, 0.27, 8],
-      [0.5, 0.72, 10],
-      [0.82, 0.7, 6],
-    ];
-    let s = 3;
-    const R = () => (s = (s * 16807) % 2147483647) / 2147483647;
-    clusters.forEach(([x, y, r], k) => {
-      const q = g.createRadialGradient(x * W, y * H, 0, x * W, y * H, r * 1.6);
-      q.addColorStop(0, INK(0.3));
-      q.addColorStop(1, INK(0));
-      g.fillStyle = q;
-      g.fillRect(x * W - 18, y * H - 18, 36, 36);
-      for (let i = 0; i < 17; i++) {
-        const a = R() * 6.28 + t * 0.12 * (k % 2 ? 1 : -1);
-        const d = Math.sqrt(R()) * r * 1.35;
-        g.fillStyle = INK(1);
-        g.fillRect((x * W + Math.cos(a) * d) | 0, (y * H + Math.sin(a) * d * 0.8) | 0, 2, 2);
-      }
-    });
-    const p = 0.5 + 0.5 * Math.sin(t * 1.6);
-    const qx = W * 0.5 + 1;
-    const qy = H * 0.72;
-    glow(g, qx, qy, 6 + p * 2, 0.55);
-    g.fillStyle = HOT(1);
-    g.fillRect((qx - 1.5) | 0, (qy - 1.5) | 0, 4, 4);
-    g.strokeStyle = HOT(0.8);
-    g.lineWidth = 1;
-    g.beginPath();
-    g.arc(qx, qy, 15 + p * 1.5, 0, 7);
-    g.stroke();
   },
 
   retrieve(g, W, H, t) {
@@ -195,28 +133,6 @@ const ART = {
     glow(g, bx, by, k >= 1 ? 10 : 7, 1);
   },
 
-  rerank(g, W, H, t) {
-    const v = [0.5, 0.95, 0.35, 0.72];
-    const to = [2, 0, 3, 1];
-    const u = (t * 0.28) % 2;
-    const p = u < 1 ? smooth(0.25, 0.75, u) : 1 - smooth(0.25, 0.75, u - 1);
-    const x0 = W * 0.17;
-    const w = W * 0.66;
-    v.forEach((f, i) => {
-      const y = 4 + lerp(i, to[i], p) * 11.5;
-      const c = to[i] === 0 ? HOT : INK;
-      const q = g.createLinearGradient(x0, 0, x0 + w * f, 0);
-      q.addColorStop(0, c(0.95));
-      q.addColorStop(1, c(0.35));
-      g.fillStyle = INK(0.06);
-      g.fillRect(x0, y, w, 8);
-      g.fillStyle = q;
-      g.fillRect(x0, y, w * f, 8);
-      g.fillStyle = c(1);
-      g.fillRect(x0 - 6, (y + 2) | 0, 3, 4);
-    });
-  },
-
   generate(g, W, H, t) {
     const x = W / 2 - 30;
     const y = 3;
@@ -258,8 +174,6 @@ const ART = {
     }
   },
 };
-
-export const DOT_ART_NAMES = Object.keys(ART);
 
 // The still frame used for reduced motion (same moment as the reference).
 const STILL_TIME = 2.2;

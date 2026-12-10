@@ -4,7 +4,7 @@ import { MAX_UPLOAD_BYTES, uploadPaper } from '../api.js';
 import DotArt from './DotArt.jsx';
 
 // Returns an error message, or '' if the file can be sent.
-async function checkFile(file) {
+export async function checkFile(file) {
   if (!file) return 'Choose a PDF file first.';
   const looksLikePdf =
     file.type === 'application/pdf' || (file.type === '' && /\.pdf$/i.test(file.name));

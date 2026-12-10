@@ -52,7 +52,7 @@ function errorMessage(data, status) {
   return `Request failed (status ${status}).`;
 }
 
-async function request(path, { method = 'GET', json, formData } = {}) {
+async function request(path, { method = 'GET', json, formData, signal } = {}) {
   const headers = { 'X-User-Id': getUserId(), Accept: 'application/json' };
   let body;
   if (json !== undefined) {
@@ -62,26 +62,31 @@ async function request(path, { method = 'GET', json, formData } = {}) {
     body = formData; // the browser sets the multipart Content-Type
   }
 
-  let response;
-  try {
-    response = await fetch(BASE + path, { method, headers, body });
-  } catch {
-    throw new Error('Could not reach the server. Check your connection and try again.');
-  }
-
-  const text = await response.text();
-  let data = null;
-  if (text) {
-    try {
-      data = JSON.parse(text);
-    } catch {
-      data = null;
-    }
-  }
-
+  const response = await send(BASE + path, { method, headers, body, signal });
+  const data = await readJson(response);
   if (!response.ok) throw new Error(errorMessage(data, response.status));
   if (data === null) throw new Error('The server sent a response that could not be read.');
   return data;
+}
+
+// fetch, with one clear message for network problems. A cancel stays an AbortError.
+async function send(url, options) {
+  try {
+    return await fetch(url, options);
+  } catch (err) {
+    if (err?.name === 'AbortError') throw err;
+    throw new Error('Could not reach the server. Check your connection and try again.');
+  }
+}
+
+async function readJson(response) {
+  const text = await response.text();
+  if (!text) return null;
+  try {
+    return JSON.parse(text);
+  } catch {
+    return null;
+  }
 }
 
 // GET /api/papers?scope=user|global
@@ -105,19 +110,80 @@ export function getPaperStatus(paperId) {
   return request(`/papers/${encodeURIComponent(paperId)}/status`);
 }
 
-// POST /api/ask { question, paper_ids? }
-// With paperIds, only those papers are searched.
-export function askQuestion(question, paperIds) {
-  const scoped = Array.isArray(paperIds) && paperIds.length > 0;
-  if (USE_MOCK) return mock.askQuestion(question, scoped ? paperIds : undefined);
-  const body = scoped ? { question, paper_ids: paperIds } : { question };
-  return request('/ask', { method: 'POST', json: body });
+// POST /api/ask/stream { question, paper_ids?, history? }
+// The answer arrives as server-sent events: "step" events while the backend
+// works, then one "done" (with the same result as POST /api/ask) or "error".
+// onStep gets each { step, detail }. Cancel with `signal`.
+// If the stream endpoint does not exist (404), POST /api/ask is used instead.
+export async function askStream({ question, paperIds, history }, { signal, onStep } = {}) {
+  const body = { question };
+  if (Array.isArray(paperIds) && paperIds.length > 0) body.paper_ids = paperIds;
+  if (Array.isArray(history) && history.length > 0) body.history = history.slice(-3);
+  if (USE_MOCK) return mock.askStream(body, { signal, onStep });
+
+  const response = await send(`${BASE}/ask/stream`, {
+    method: 'POST',
+    headers: { 'X-User-Id': getUserId(), 'Content-Type': 'application/json', Accept: 'text/event-stream' },
+    body: JSON.stringify(body),
+    signal,
+  });
+  if (response.status === 404) return request('/ask', { method: 'POST', json: body, signal });
+  if (!response.ok) throw new Error(errorMessage(await readJson(response), response.status));
+  if (!response.body) throw new Error('The server sent a response that could not be read.');
+  return readEvents(response.body, onStep);
 }
 
-// GET /api/sources/{chunk_id}
+// Reads "data: {json}" events. An event can be split across chunks, so text
+// is kept until the blank line that ends the event arrives.
+async function readEvents(stream, onStep) {
+  const reader = stream.getReader();
+  const decoder = new TextDecoder();
+  let buffer = '';
+  try {
+    for (;;) {
+      const { value, done } = await reader.read();
+      buffer += done ? decoder.decode() : decoder.decode(value, { stream: true });
+      const blocks = buffer.split(/\r?\n\r?\n/);
+      buffer = done ? '' : blocks.pop();
+      for (const block of blocks) {
+        const event = parseEvent(block);
+        if (event?.type === 'step') onStep?.({ step: event.step, detail: event.detail });
+        else if (event?.type === 'done') return event.result;
+        else if (event?.type === 'error') throw new Error(event.detail || 'The answer could not be finished.');
+      }
+      if (done) break;
+    }
+  } finally {
+    reader.cancel().catch(() => {});
+  }
+  throw new Error('The answer stopped before it was finished.');
+}
+
+function parseEvent(block) {
+  const data = block
+    .split(/\r?\n/)
+    .filter((line) => line.startsWith('data:'))
+    .map((line) => line.slice(5).replace(/^ /, ''))
+    .join('\n');
+  if (!data) return null;
+  try {
+    const event = JSON.parse(data);
+    return event && typeof event === 'object' ? event : null;
+  } catch {
+    return null;
+  }
+}
+
+// GET /api/sources/{chunk_id}. Sources do not change, so each is loaded once.
+const sourceCache = new Map();
 export function getSource(chunkId) {
-  if (USE_MOCK) return mock.getSource(chunkId);
-  return request(`/sources/${encodeURIComponent(chunkId)}`);
+  const key = String(chunkId);
+  if (!sourceCache.has(key)) {
+    const promise = USE_MOCK ? mock.getSource(chunkId) : request(`/sources/${encodeURIComponent(key)}`);
+    promise.catch(() => sourceCache.delete(key));
+    sourceCache.set(key, promise);
+  }
+  return sourceCache.get(key);
 }
 
 // POST /api/compare { paper_ids } (always exactly two)

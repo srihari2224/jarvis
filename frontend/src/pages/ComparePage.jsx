@@ -2,10 +2,10 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Columns3 } from 'lucide-react';
 import { comparePapers, listPapers } from '../api.js';
-import { useAskThread } from '../useAskThread.js';
+import { isBusy, send, stop, useThread } from '../chatStore.js';
 import { CitedText } from '../components/Citation.jsx';
-import AskBox from '../components/AskBox.jsx';
-import AnswerList from '../components/AnswerPanel.jsx';
+import ChatThread from '../components/ChatThread.jsx';
+import Composer from '../components/Composer.jsx';
 import DotArt from '../components/DotArt.jsx';
 import { formatDate } from '../components/PaperGrid.jsx';
 import { Empty, ErrorMessage, Loading } from '../components/States.jsx';
@@ -242,18 +242,26 @@ function FindingList({ title, items }) {
   );
 }
 
-// "Ask about these two papers": the same question box and answer panel as the
-// Ask page, searching only the two papers. Keyed by the pair, so it clears
-// when the selection changes.
+// "Ask about these two papers": the same chat parts as the main chat, searching
+// only the two papers. Kept for this visit only, one chat per pair.
 function PairQuestions({ paperIds }) {
-  const thread = useAskThread(paperIds);
+  const threadId = `pair:${paperIds.join('|')}`;
+  const thread = useThread(threadId);
+  const last = thread?.messages.at(-1);
   return (
     <section className="pair-ask" aria-labelledby="pair-ask-title">
       <h2 id="pair-ask-title" className="section-heading">
         Ask about these two papers. <span>Only Paper A and Paper B are searched.</span>
       </h2>
-      <AnswerList thread={thread} groupPrefix="pair" />
-      <AskBox onAsk={thread.ask} busy={thread.busy} placeholder="Ask a question about Paper A and Paper B" />
+      {thread && <ChatThread key={threadId} thread={thread} headingLevel={3} />}
+      <div className="composer-dock">
+        <Composer
+          busy={isBusy(thread)}
+          onSend={(question) => send({ threadId, question, paperIds, persist: false })}
+          onStop={() => last && stop(threadId, last.id)}
+          placeholder="Ask about Paper A and Paper B"
+        />
+      </div>
     </section>
   );
 }

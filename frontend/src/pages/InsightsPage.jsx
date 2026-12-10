@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Lightbulb } from 'lucide-react';
 import { generateInsights } from '../api.js';
-import { CitedText, SourceCards } from '../components/Citation.jsx';
+import { CitedText, SourceList } from '../components/Citation.jsx';
 import DotArt from '../components/DotArt.jsx';
 import Markdown from '../components/Markdown.jsx';
 import { Empty, ErrorMessage, Loading } from '../components/States.jsx';
@@ -75,7 +75,7 @@ function InsightsResult({ data }) {
         ) : (
           <p className="muted">No summary was returned.</p>
         )}
-        <SourceCards citations={data.citations} group={GROUP} />
+        <SourceList citations={data.citations} group={GROUP} />
       </section>
 
       <section className="frame insight-block" aria-labelledby="gaps-title">

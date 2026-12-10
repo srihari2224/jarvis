@@ -5,7 +5,7 @@ import { useSourcePanel } from '../sourcePanel.jsx';
 import { ErrorMessage, Loading } from './States.jsx';
 
 // Only load images over http(s), from this site, or inline image data.
-function safeImageUrl(url) {
+export function safeImageUrl(url) {
   if (typeof url !== 'string' || !url) return null;
   try {
     const parsed = new URL(url, window.location.href);
@@ -52,7 +52,7 @@ export default function SourcePanel() {
     <aside className="source-panel" aria-labelledby="source-heading">
       <div className="panel-head">
         <h2 id="source-heading" ref={headingRef} tabIndex={-1}>
-          Source [{citation.number}]
+          Supports citation [{citation.number}]
         </h2>
         <button type="button" className="btn btn-secondary" onClick={close}>
           <X aria-hidden="true" />

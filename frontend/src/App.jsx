@@ -1,37 +1,14 @@
-import { useEffect } from 'react';
-import { Link, Navigate, NavLink, Route, Routes, useLocation } from 'react-router-dom';
-import { Columns3, Library, Lightbulb, MessageSquare } from 'lucide-react';
-import { USE_MOCK } from './api.js';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { Link, Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import { Menu, SquarePen } from 'lucide-react';
 import { SourcePanelProvider, useSourcePanel } from './sourcePanel.jsx';
-import AskPage from './pages/AskPage.jsx';
+import ChatPage from './pages/ChatPage.jsx';
 import LibraryPage from './pages/LibraryPage.jsx';
 import ComparePage from './pages/ComparePage.jsx';
 import InsightsPage from './pages/InsightsPage.jsx';
 import Logo from './components/Logo.jsx';
+import Sidebar from './components/Sidebar.jsx';
 import SourcePanel from './components/SourcePanel.jsx';
-
-const NAV_ITEMS = [
-  { to: '/', label: 'Ask', icon: MessageSquare, end: true },
-  { to: '/library', label: 'Library', icon: Library },
-  { to: '/compare', label: 'Compare', icon: Columns3 },
-  { to: '/insights', label: 'Insights', icon: Lightbulb },
-];
-
-// The same links in the top bar (laptop) and the bottom bar (phone).
-function NavLinks({ withIcons }) {
-  return (
-    <ul>
-      {NAV_ITEMS.map(({ to, label, icon: Icon, end }) => (
-        <li key={to}>
-          <NavLink to={to} end={end} className="nav-link">
-            {withIcons && <Icon aria-hidden="true" />}
-            <span>{label}</span>
-          </NavLink>
-        </li>
-      ))}
-    </ul>
-  );
-}
 
 export default function App() {
   return (
@@ -44,31 +21,50 @@ export default function App() {
 function Shell() {
   const { active, reset } = useSourcePanel();
   const { pathname } = useLocation();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuRef = useRef(null);
 
   // A source belongs to the page it was opened from.
   useEffect(() => {
     reset();
+    setMenuOpen(false);
   }, [pathname, reset]);
+
+  const closeMenu = useCallback((returnFocus) => {
+    setMenuOpen(false);
+    if (returnFocus) menuRef.current?.focus();
+  }, []);
 
   return (
     <div className="app">
-      <header className="topbar">
-        <div className="topbar-inner">
-          <Link to="/" className="brand">
-            <Logo />
-            ResearchIQ
-          </Link>
-          <nav aria-label="Main" className="topnav">
-            <NavLinks />
-          </nav>
-          {USE_MOCK && <span className="tag mock-label">Sample data</span>}
-        </div>
+      <header className="phonebar">
+        <button
+          ref={menuRef}
+          type="button"
+          className="round-btn round-btn-quiet"
+          aria-label="Open menu"
+          aria-expanded={menuOpen}
+          aria-controls="sidebar"
+          onClick={() => setMenuOpen(true)}
+        >
+          <Menu aria-hidden="true" />
+        </button>
+        <Link to="/" className="brand">
+          <Logo />
+          ResearchIQ
+        </Link>
+        <Link to="/" className="round-btn round-btn-quiet" aria-label="New chat" title="New chat">
+          <SquarePen aria-hidden="true" />
+        </Link>
       </header>
+
+      <Sidebar open={menuOpen} onClose={closeMenu} />
 
       <div className={active ? 'workspace has-panel' : 'workspace'}>
         <main className="main">
           <Routes>
-            <Route path="/" element={<AskPage />} />
+            <Route path="/" element={<ChatPage />} />
+            <Route path="/c/:chatId" element={<ChatPage />} />
             <Route path="/library/:tab?" element={<LibraryPage />} />
             <Route path="/papers" element={<Navigate to="/library" replace />} />
             <Route path="/papers/global" element={<Navigate to="/library/global" replace />} />
@@ -83,7 +79,7 @@ function Shell() {
                     Page not found. <span>It may have moved.</span>
                   </h1>
                   <p>
-                    <Link to="/">Go to Ask</Link>
+                    <Link to="/">Start a new chat</Link>
                   </p>
                 </div>
               }
@@ -92,10 +88,6 @@ function Shell() {
         </main>
         {active && <SourcePanel key={active.key} />}
       </div>
-
-      <nav aria-label="Main" className="bottomnav">
-        <NavLinks withIcons />
-      </nav>
     </div>
   );
 }

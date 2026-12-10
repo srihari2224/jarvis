@@ -1,11 +1,16 @@
 // Sample data used when VITE_USE_MOCK=true. Same shapes as the real API.
 //
-// Ask page:
+// Chat (answers arrive as step events with short delays, like /api/ask/stream):
 //   "What method does the hybrid retrieval paper propose?"  -> answer with citations
 //   "What does Figure 2 in the citation accuracy paper show?" -> answer citing a figure
+//   "What does the table extraction survey find?"           -> slow answer (about 25 s)
 //   "Which datasets are used for evaluation?"               -> not enough evidence
-// Compare page, "Ask about these two papers": mention an aspect such as datasets,
-//   metrics or limitations, and the answer quotes that aspect from both papers.
+//   any question with the word "error" or "crash"           -> error event
+//   a follow-up naming an aspect ("What datasets does it use?") -> answered for the
+//     paper named in an earlier question of the same chat (uses `history`)
+// With chosen papers (Papers button, or "Ask about these two papers" on Compare):
+//   mention an aspect such as datasets, metrics or limitations, and the answer
+//   quotes that aspect from each chosen paper.
 // Library: upload a PDF whose name contains "reject" or "fail" to see those outcomes.
 
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -271,74 +276,179 @@ const ASPECT_WORDS = [
   [/limit|weak/, 'Limitations'],
 ];
 
+const PAPER_WORDS = [
+  [/hybrid|retriev|bm25/, A],
+  [/citation|accura/, B],
+  [/table|survey/, C],
+];
+
 function readyCount() {
   return papers.filter((p) => p.status === 'ready').length;
 }
 
-// A question about specific papers: answer the matching aspect from each one.
-function askAboutPapers(q, paperIds) {
-  const cite = makeCiter();
-  const aspect = (ASPECT_WORDS.find(([re]) => re.test(q)) || [null, 'Method'])[1];
-  const known = paperIds.filter((id) => FACTS[id]);
-  const names = paperIds.map((_, i) => `Paper ${String.fromCharCode(65 + i)}`);
+function aspectOf(q) {
+  const found = ASPECT_WORDS.find(([re]) => re.test(q));
+  return found ? found[1] : null;
+}
 
-  if (known.length === 0) {
+function titleOf(paperId) {
+  return TITLES[paperId] || papers.find((p) => p.paper_id === paperId)?.title || 'Untitled paper';
+}
+
+// A question about chosen papers: the matching aspect from each one.
+function answerForPapers(q, paperIds) {
+  const cite = makeCiter();
+  const aspect = aspectOf(q) || 'Method';
+  const citations = [];
+  const lines = paperIds.map((id) => {
+    if (!FACTS[id]) return `- **${titleOf(id)}**: nothing about this in the sample data.`;
+    const c = cite(factChunkId(id, aspect));
+    citations.push(c);
+    return `- **${titleOf(id)}**: ${FACTS[id][aspect][0]} [${c.number}]`;
+  });
+  if (citations.length === 0) {
+    return { answer: 'The chosen papers have no text about this in the sample data.', enough_evidence: false, citations: [] };
+  }
+  return { answer: `${aspect} of the chosen papers:\n\n${lines.join('\n')}`, enough_evidence: true, citations };
+}
+
+// A follow-up such as "What datasets does it use?": the paper comes from the history.
+function answerFollowUp(aspect, paperId) {
+  const c = makeCiter()(factChunkId(paperId, aspect));
+  return { answer: `For *${TITLES[paperId]}*: ${FACTS[paperId][aspect][0]} [1]`, enough_evidence: true, citations: [c] };
+}
+
+function fromAnswer(pick) {
+  const cite = makeCiter();
+  return { answer: pick.answer, enough_evidence: pick.enough_evidence, citations: pick.chunks.map(cite) };
+}
+
+const STEP_NAMES = {
+  thinking: 'Thinking',
+  searching: 'Searched the papers',
+  notes: 'Read related notes',
+  comparing: 'Compared passages',
+  writing: 'Wrote the answer',
+  checking: 'Checked citations',
+};
+
+// Chooses the answer, or an error, and the steps [step, detail, ms] for one question.
+function plan({ question, paper_ids: paperIds, history }) {
+  const q = question.toLowerCase();
+  const found = `${readyCount()} ready papers, 20 passages found`;
+
+  if (Array.isArray(paperIds) && paperIds.length > 0) {
+    const result = answerForPapers(q, paperIds);
+    const n = result.citations.length;
+    const rest = n
+      ? [['writing', `Using only those ${n} passages`, 1200], ['checking', `${n} citations checked`, 600]]
+      : [];
     return {
-      answer: 'The selected papers have no text about this in the sample data.',
-      enough_evidence: false,
-      citations: [],
+      result,
       steps: [
-        { name: 'Searched the selected papers', detail: `Only ${names.join(' and ')}` },
-        { name: 'Checked the evidence', detail: 'No passage was close enough to answer' },
+        ['thinking', null, 500],
+        ['searching', `Only the ${paperIds.length} chosen papers`, 1200],
+        ['comparing', n ? `Kept the best ${n}` : 'No passage was close enough', 900],
+        ...rest,
       ],
     };
   }
-
-  const lines = [];
-  const citations = [];
-  paperIds.forEach((id, i) => {
-    if (!FACTS[id]) {
-      lines.push(`- **${names[i]}**: not found in this paper.`);
-      return;
-    }
-    const c = cite(factChunkId(id, aspect));
-    citations.push(c);
-    lines.push(`- **${names[i]}** (${TITLES[id]}): ${FACTS[id][aspect][0]} [${c.number}]`);
-  });
-
+  if (/\berror\b|crash/.test(q)) {
+    return {
+      error: 'The search service did not respond. Try again in a moment.',
+      steps: [['thinking', null, 500], ['searching', null, 1500]],
+    };
+  }
+  if (/table extraction|survey/.test(q)) {
+    return {
+      result: answerFollowUp('Results', C),
+      steps: [
+        ['thinking', null, 800],
+        ['searching', found, 3000],
+        ['notes', 'Read the wiki notes for 1 paper', 4000],
+        ['comparing', 'Kept the best 1', 5000],
+        ['writing', 'Using only that passage', 9000],
+        ['checking', '1 citation checked', 3000],
+      ],
+    };
+  }
+  if (/figure|fig\.|chart|graph|plot/.test(q)) {
+    return {
+      result: fromAnswer(ANSWERS.figure),
+      steps: [
+        ['thinking', null, 500],
+        ['searching', found, 1100],
+        ['notes', 'Read the wiki notes for 1 paper', 900],
+        ['comparing', 'Kept the best 2, including Figure 2', 1000],
+        ['writing', 'Using only those 2 passages', 1500],
+        ['checking', '2 citations checked', 700],
+      ],
+    };
+  }
+  const aspect = aspectOf(q);
+  const earlier = Array.isArray(history) ? [...history].reverse() : [];
+  const paperId = earlier
+    .map((h) => PAPER_WORDS.find(([re]) => re.test(String(h.question).toLowerCase()))?.[1])
+    .find(Boolean);
+  if (aspect && paperId) {
+    return {
+      result: answerFollowUp(aspect, paperId),
+      steps: [
+        ['thinking', 'Read the last questions of this chat', 600],
+        ['searching', `Only ${TITLES[paperId]}`, 1100],
+        ['comparing', 'Kept the best 1', 800],
+        ['writing', 'Using only that passage', 1100],
+        ['checking', '1 citation checked', 500],
+      ],
+    };
+  }
+  if (/method|propos|retriev|result|recall|citation|accura/.test(q)) {
+    return {
+      result: fromAnswer(ANSWERS.normal),
+      steps: [
+        ['thinking', null, 500],
+        ['searching', found, 1200],
+        ['comparing', 'Kept the best 2', 1000],
+        ['writing', 'Using only those 2 passages', 1400],
+        ['checking', '2 citations checked', 600],
+      ],
+    };
+  }
   return {
-    answer: `${aspect} of the two papers:\n\n${lines.join('\n')}`,
-    enough_evidence: true,
-    citations,
+    result: fromAnswer(ANSWERS.noEvidence),
     steps: [
-      { name: 'Searched the selected papers', detail: `Only ${names.join(' and ')}` },
-      { name: `Looked for the ${aspect.toLowerCase()}`, detail: `${citations.length} passages kept` },
-      { name: 'Wrote the answer', detail: 'Using only those passages' },
+      ['thinking', null, 500],
+      ['searching', `${readyCount()} ready papers, 4 passages found`, 1200],
+      ['comparing', 'No passage was close enough to answer', 900],
     ],
   };
 }
 
-export async function askQuestion(question, paperIds) {
-  await wait(1200);
-  const q = question.toLowerCase();
-  if (Array.isArray(paperIds) && paperIds.length > 0) return askAboutPapers(q, paperIds);
+function sleep(ms, signal) {
+  return new Promise((resolve, reject) => {
+    const stop = () => {
+      clearTimeout(timer);
+      reject(new DOMException('The question was stopped.', 'AbortError'));
+    };
+    const timer = setTimeout(() => {
+      signal?.removeEventListener('abort', stop);
+      resolve();
+    }, ms);
+    if (signal?.aborted) stop();
+    else signal?.addEventListener('abort', stop, { once: true });
+  });
+}
 
-  let pick = ANSWERS.noEvidence;
-  if (/figure|fig\.|chart|graph|plot/.test(q)) pick = ANSWERS.figure;
-  else if (/method|propos|retriev|result|recall|citation|accura/.test(q)) pick = ANSWERS.normal;
-  const cite = makeCiter();
-  const n = pick.chunks.length;
-  const steps = pick.enough_evidence
-    ? [
-        { name: 'Searched the papers', detail: `${readyCount()} ready papers, 8 passages found` },
-        { name: 'Ranked the passages', detail: `Kept the best ${n}` },
-        { name: 'Wrote the answer', detail: `Using only those ${n} passages` },
-      ]
-    : [
-        { name: 'Searched the papers', detail: `${readyCount()} ready papers` },
-        { name: 'Checked the evidence', detail: 'No passage was close enough to answer' },
-      ];
-  return { answer: pick.answer, enough_evidence: pick.enough_evidence, citations: pick.chunks.map(cite), steps };
+// The same events as POST /api/ask/stream, passed to onStep one by one.
+export async function askStream(body, { signal, onStep } = {}) {
+  const { result, error, steps } = plan(body);
+  await sleep(400, signal);
+  for (const [step, detail, ms] of steps) {
+    onStep?.({ step, detail });
+    await sleep(ms, signal);
+  }
+  if (error) throw new Error(error);
+  return { ...result, steps: steps.map(([step, detail]) => ({ name: STEP_NAMES[step], detail })) };
 }
 
 export async function getSource(chunkId) {

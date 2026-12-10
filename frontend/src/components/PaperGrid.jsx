@@ -22,6 +22,11 @@ function statusInfo(status) {
   return { text: status || 'Unknown', tone: 'none' };
 }
 
+// One word for a status: "Indexing", "Ready", "Rejected"...
+export function statusWord(status) {
+  return STEPS.find((s) => s.status === status)?.label || statusInfo(status).text;
+}
+
 function ProcessingSteps({ status }) {
   const current = STEPS.findIndex((s) => s.status === status);
   return (
