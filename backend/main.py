@@ -1,4 +1,5 @@
 import logging
+import os
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request
@@ -20,11 +21,40 @@ configure_logging()
 logger = logging.getLogger(__name__)
 
 
+REQUIRED_ENV_VARS = (
+    "NEON_DATABASE_URL",
+    "GROQ_API_KEY",
+    "GROQ_MODEL",
+    "EMBEDDING_API_URL",
+    "EMBEDDING_MODEL",
+)
+
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    from db_schema import init_schema  # RAG PIPELINE/ingestion module, flat import
+    """Startup must not hard-crash the process: a missing env var or a
+    transient DB failure used to raise here, which exits uvicorn and puts
+    the service in a restart loop serving 502s with the cause buried in
+    logs. Instead, log the problem plainly and let the app boot so
+    /api/health answers and reports what is wrong.
+    """
+    missing = [name for name in REQUIRED_ENV_VARS if not os.environ.get(name)]
+    if missing:
+        logger.error(
+            "Missing required environment variable(s): %s. Set them in the "
+            "deployment environment; API calls needing them will fail.",
+            ", ".join(missing),
+        )
+        app.state.startup_error = f"Missing environment variables: {', '.join(missing)}"
+    else:
+        try:
+            from db_schema import init_schema  # RAG PIPELINE/ingestion module, flat import
 
-    init_schema()
+            init_schema()
+            app.state.startup_error = None
+        except Exception as exc:  # noqa: BLE001 — must not take the process down
+            logger.exception("Database schema initialisation failed")
+            app.state.startup_error = f"{type(exc).__name__}: {exc}"
     yield
 
 
