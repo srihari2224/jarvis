@@ -1,0 +1,2785 @@
+{
+  "document_id": "doc_5a6cd39b8d9a",
+  "source_path": "../../data_sources/input_docs/HandsOn Large Language Models LanguageAlammar-25-75.pdf",
+  "file_type": "pdf",
+  "title": "HandsOn Large Language Models LanguageAlammar-25-75",
+  "parser_used": "pdfplumber",
+  "sections": [
+    {
+      "heading": null,
+      "heading_level": null,
+      "page_number": 1,
+      "slide_number": null,
+      "sheet_name": null,
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "CHAPTER 1"
+        },
+        {
+          "type": "paragraph",
+          "text": "An Introduction to Large Language Models"
+        },
+        {
+          "type": "paragraph",
+          "text": "Humanity is at an inflection point. From 2012 onwards, developments in building AI systems (using deep neural networks) accelerated so that by the end of the decade, they yielded the first software system able to write articles indiscernible from those written by humans. This system was an AI model called Generative Pre-trained Transformer 2, or GPT-2. 2022 marked the release of ChatGPT, which demonstrated how profoundly this technology was poised to revolutionize how we interact with technology and information. Reaching one million active users in five days and then one hundred million active users in two months, the new breed of AI models started out as human-like chatbots but quickly evolved into a monumental shift in our approach to common tasks, like translation, text generation, summarization, and more. It became an invaluable tool for programmers, educators, and researchers."
+        },
+        {
+          "type": "paragraph",
+          "text": "The success of ChatGPT was unprecedented and popularized more research into the technology behind it, namely large language models (LLMs). Both proprietary and public models were being released at a steady pace, closing in on, and eventually catching up to the performance of ChatGPT. It is not an exaggeration to state that almost all attention was on LLMs."
+        },
+        {
+          "type": "paragraph",
+          "text": "As a result, 2023 will always be known, at least to us, as the year that drastically changed our field, Language Artificial Intelligence (Language AI), a field character‐ ized by the development of systems capable of understanding and generating human language."
+        },
+        {
+          "type": "paragraph",
+          "text": "However, LLMs have been around for a while now and smaller models are still rele‐ vant to this day. LLMs are much more than just a single model and there are many other techniques and models in the field of language AI that are worth exploring."
+        },
+        {
+          "type": "paragraph",
+          "text": "In this book, we aim to give readers a solid understanding of the fundamentals of both LLMs and the field of Language AI in general. This chapter serves as the"
+        },
+        {
+          "type": "paragraph",
+          "text": "3"
+        }
+      ]
+    },
+    {
+      "heading": null,
+      "heading_level": null,
+      "page_number": 2,
+      "slide_number": null,
+      "sheet_name": null,
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "scaffolding for the rest of the book and will introduce concepts and terms that we will use throughout the chapters."
+        },
+        {
+          "type": "paragraph",
+          "text": "But mostly, we intend to answer the following questions in this chapter:"
+        },
+        {
+          "type": "paragraph",
+          "text": "••What is Language AI? ••What are large language models? ••What are the common use cases and applications of large language models? ••How can we use large language models ourselves?"
+        },
+        {
+          "type": "paragraph",
+          "text": "What Is Language AI?"
+        },
+        {
+          "type": "paragraph",
+          "text": "The term artificial intelligence (AI) is often used to describe computer systems dedica‐ ted to performing tasks close to human intelligence, such as speech recognition, lan‐ guage translation, and visual perception. It is the intelligence of software as opposed to the intelligence of humans."
+        },
+        {
+          "type": "paragraph",
+          "text": "Here is a more formal definition by one of the founders of the artificial intelligence discipline:"
+        },
+        {
+          "type": "paragraph",
+          "text": "[Artificial intelligence is] the science and engineering of making intelligent machines, especially intelligent computer programs. It is related to the similar task of using computers to understand human intelligence, but AI does not have to confine itself to methods that are biologically observable. 1 —John McCarthy, 2007"
+        },
+        {
+          "type": "paragraph",
+          "text": "Due to the ever-evolving nature of AI, the term has been used to describe a wide variety of systems, some of which might not truly embody intelligent behavior. For instance, characters in computer games (NPCs [nonplayable characters]) have often been referred to as AI even though many are nothing more than if-else statements."
+        },
+        {
+          "type": "paragraph",
+          "text": "Language AI refers to a subfield of AI that focuses on developing technologies capable of understanding, processing, and generating human language. The term Language AI can often be used interchangeably with natural language processing (NLP) with the continued success of machine learning methods in tackling language processing problems."
+        },
+        {
+          "type": "paragraph",
+          "text": "1J. McCarthy (2007). “What is artificial intelligence?” Retrieved from https://oreil.ly/C7sja and https://oreil.ly/ n9X8O."
+        },
+        {
+          "type": "paragraph",
+          "text": "4 | Chapter 1: An Introduction to Large Language Models"
+        }
+      ]
+    },
+    {
+      "heading": null,
+      "heading_level": null,
+      "page_number": 3,
+      "slide_number": null,
+      "sheet_name": null,
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "We use the term Language AI to encompass technologies that technically might not be LLMs but still have a significant impact on the field, like how retrieval systems can give LLMs superpowers (see Chapter 8)."
+        },
+        {
+          "type": "paragraph",
+          "text": "Throughout this book, we want to focus on the models that have had a major role in shaping the field of Language AI. This means exploring more than just LLMs in isolation. That, however, brings us to the question: what are large language models? To begin answering this question in this chapter, let’s first explore the history of Language AI."
+        },
+        {
+          "type": "paragraph",
+          "text": "A Recent History of Language AI"
+        },
+        {
+          "type": "paragraph",
+          "text": "The history of Language AI encompasses many developments and models aiming to represent and generate language, as illustrated in Figure 1-1."
+        },
+        {
+          "type": "image",
+          "image_id": "img_0003_01",
+          "image_path": "/home/m-srihari/Desktop/HCL DEMO/RAG PIPELINE/output/images/doc_5a6cd39b8d9a_page3_img1.png",
+          "alt_text": null
+        },
+        {
+          "type": "paragraph",
+          "text": "Figure 1-1. A peek into the history of Language AI."
+        },
+        {
+          "type": "paragraph",
+          "text": "Language, however, is a tricky concept for computers. Text is unstructured in nature and loses its meaning when represented by zeros and ones (individual characters). As a result, throughout the history of Language AI, there has been a large focus on representing language in a structured manner so that it can more easily be used by computers. Examples of these Language AI tasks are provided in Figure 1-2."
+        },
+        {
+          "type": "paragraph",
+          "text": "A Recent History of Language AI | 5"
+        }
+      ]
+    },
+    {
+      "heading": null,
+      "heading_level": null,
+      "page_number": 4,
+      "slide_number": null,
+      "sheet_name": null,
+      "content": [
+        {
+          "type": "image",
+          "image_id": "img_0004_01",
+          "image_path": "/home/m-srihari/Desktop/HCL DEMO/RAG PIPELINE/output/images/doc_5a6cd39b8d9a_page4_img1.png",
+          "alt_text": null
+        },
+        {
+          "type": "paragraph",
+          "text": "Figure 1-2. Language AI is capable of many tasks by processing textual input."
+        },
+        {
+          "type": "paragraph",
+          "text": "Representing Language as a Bag-of-Words"
+        },
+        {
+          "type": "paragraph",
+          "text": "Our history of Language AI starts with a technique called bag-of-words, a method for 2 representing unstructured text. It was first mentioned around the 1950s but became popular around the 2000s."
+        },
+        {
+          "type": "paragraph",
+          "text": "Bag-of-words works as follows: let’s assume that we have two sentences for which we want to create numerical representations. The first step of the bag-of-words model is tokenization, the process of splitting up the sentences into individual words or subwords (tokens), as illustrated in Figure 1-3."
+        },
+        {
+          "type": "image",
+          "image_id": "img_0004_02",
+          "image_path": "/home/m-srihari/Desktop/HCL DEMO/RAG PIPELINE/output/images/doc_5a6cd39b8d9a_page4_img2.png",
+          "alt_text": null
+        },
+        {
+          "type": "paragraph",
+          "text": "Figure 1-3. Each sentence is split into words (tokens) by splitting on a whitespace."
+        },
+        {
+          "type": "paragraph",
+          "text": "The most common method for tokenization is by splitting on a whitespace to create individual words. However, this has its disadvantages as some languages, like Man‐ darin, do not have whitespaces around individual words. In the next chapter, we will"
+        },
+        {
+          "type": "paragraph",
+          "text": "2Fabrizio Sebastiani. “Machine learning in automated text categorization.” ACM Computing Surveys (CSUR) 34.1 (2002): 1–47."
+        },
+        {
+          "type": "paragraph",
+          "text": "6 | Chapter 1: An Introduction to Large Language Models"
+        }
+      ]
+    },
+    {
+      "heading": null,
+      "heading_level": null,
+      "page_number": 5,
+      "slide_number": null,
+      "sheet_name": null,
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "go in depth about tokenization and how that technique influences language models. As illustrated in Figure 1-4, after tokenization, we combine all unique words from each sentence to create a vocabulary that we can use to represent the sentences."
+        },
+        {
+          "type": "image",
+          "image_id": "img_0005_01",
+          "image_path": "/home/m-srihari/Desktop/HCL DEMO/RAG PIPELINE/output/images/doc_5a6cd39b8d9a_page5_img1.png",
+          "alt_text": null
+        },
+        {
+          "type": "paragraph",
+          "text": "Figure 1-4. A vocabulary is created by retaining all unique words across both sentences."
+        },
+        {
+          "type": "paragraph",
+          "text": "Using our vocabulary, we simply count how often a word in each sentence appears, quite literally creating a bag of words. As a result, a bag-of-words model aims to create representations of text in the form of numbers, also called vectors or vector representations, observed in Figure 1-5. Throughout the book, we refer to these kinds of models as representation models."
+        },
+        {
+          "type": "image",
+          "image_id": "img_0005_02",
+          "image_path": "/home/m-srihari/Desktop/HCL DEMO/RAG PIPELINE/output/images/doc_5a6cd39b8d9a_page5_img2.png",
+          "alt_text": null
+        },
+        {
+          "type": "paragraph",
+          "text": "Figure 1-5. A bag-of-words is created by counting individual words. These values are referred to as vector representations."
+        },
+        {
+          "type": "paragraph",
+          "text": "Although bag-of-words is a classic method, it is by no means completely obsolete. In Chapter 5, we will explore how it can still be used to complement more recent language models."
+        },
+        {
+          "type": "paragraph",
+          "text": "A Recent History of Language AI | 7"
+        }
+      ]
+    },
+    {
+      "heading": null,
+      "heading_level": null,
+      "page_number": 6,
+      "slide_number": null,
+      "sheet_name": null,
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "Better Representations with Dense Vector Embeddings"
+        },
+        {
+          "type": "paragraph",
+          "text": "Bag-of-words, although an elegant approach, has a flaw. It considers language to be nothing more than an almost literal bag of words and ignores the semantic nature, or meaning, of text."
+        },
+        {
+          "type": "paragraph",
+          "text": "Released in 2013, word2vec was one of the first successful attempts at capturing the meaning of text in embeddings.3 Embeddings are vector representations of data that attempt to capture its meaning. To do so, word2vec learns semantic representations of words by training on vast amounts of textual data, like the entirety of Wikipedia."
+        },
+        {
+          "type": "paragraph",
+          "text": "To generate these semantic representations, word2vec leverages neural networks. These networks consist of interconnected layers of nodes that process information. As illustrated in Figure 1-6, neural networks can have many layers where each connection has a certain weight depending on the input. These weights are often referred to as the parameters of the model."
+        },
+        {
+          "type": "image",
+          "image_id": "img_0006_01",
+          "image_path": "/home/m-srihari/Desktop/HCL DEMO/RAG PIPELINE/output/images/doc_5a6cd39b8d9a_page6_img1.png",
+          "alt_text": null
+        },
+        {
+          "type": "paragraph",
+          "text": "Figure 1-6. A neural network consists of interconnected layers of nodes where each connection is a linear equation."
+        },
+        {
+          "type": "paragraph",
+          "text": "Using these neural networks, word2vec generates word embeddings by looking at which other words they tend to appear next to in a given sentence. We start by assigning every word in our vocabulary with a vector embedding, say of 50 values for each word initialized with random values. Then in every training step, as illustrated in Figure 1-7, we take pairs of words from the training data and a model attempts to predict whether or not they are likely to be neighbors in a sentence."
+        },
+        {
+          "type": "paragraph",
+          "text": "3Tomas Mikolov et al. “Efficient estimation of word representations in vector space.” arXiv preprint arXiv:1301.3781 (2013)."
+        },
+        {
+          "type": "paragraph",
+          "text": "8 | Chapter 1: An Introduction to Large Language Models"
+        }
+      ]
+    },
+    {
+      "heading": null,
+      "heading_level": null,
+      "page_number": 7,
+      "slide_number": null,
+      "sheet_name": null,
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "During this training process, word2vec learns the relationship between words and distills that information into the embedding. If the two words tend to have the same neighbors, their embeddings will be closer to one another and vice versa. In Chapter 2, we will look closer at word2vec’s training procedure."
+        },
+        {
+          "type": "image",
+          "image_id": "img_0007_01",
+          "image_path": "/home/m-srihari/Desktop/HCL DEMO/RAG PIPELINE/output/images/doc_5a6cd39b8d9a_page7_img1.png",
+          "alt_text": null
+        },
+        {
+          "type": "paragraph",
+          "text": "Figure 1-7. A neural network is trained to predict if two words are neighbors. During this process, the embeddings are updated to be in line with the ground truth."
+        },
+        {
+          "type": "paragraph",
+          "text": "The resulting embeddings capture the meaning of words but what exactly does that mean? To illustrate this phenomenon, let’s somewhat oversimplify and imagine we have embeddings of several words, namely “apple” and “baby.” Embeddings attempt to capture meaning by representing the properties of words. For instance, the word “baby” might score high on the properties “newborn” and “human” while the word “apple” scores low on these properties."
+        },
+        {
+          "type": "paragraph",
+          "text": "As illustrated in Figure 1-8, embeddings can have many properties to represent the meaning of a word. Since the size of embeddings is fixed, their properties are chosen to create a mental representation of the word."
+        },
+        {
+          "type": "image",
+          "image_id": "img_0007_02",
+          "image_path": "/home/m-srihari/Desktop/HCL DEMO/RAG PIPELINE/output/images/doc_5a6cd39b8d9a_page7_img2.png",
+          "alt_text": null
+        },
+        {
+          "type": "paragraph",
+          "text": "Figure 1-8. The values of embeddings represent properties that are used to represent words. We may oversimplify by imagining that dimensions represent concepts (which they don’t), but it helps express the idea."
+        },
+        {
+          "type": "paragraph",
+          "text": "In practice, these properties are often quite obscure and seldom relate to a single entity or humanly identifiable concept. However, together, these properties make sense to a computer and serve as a good way to translate human language into computer language."
+        },
+        {
+          "type": "paragraph",
+          "text": "A Recent History of Language AI | 9"
+        }
+      ]
+    },
+    {
+      "heading": null,
+      "heading_level": null,
+      "page_number": 8,
+      "slide_number": null,
+      "sheet_name": null,
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "Embeddings are tremendously helpful as they allow us to measure the semantic similarity between two words. Using various distance metrics, we can judge how close one word is to another. As illustrated in Figure 1-9, if we were to compress these embeddings into a two-dimensional representation, you would notice that words with similar meaning tend to be closer. In Chapter 5, we will explore how to compress these embeddings into n-dimensional space."
+        },
+        {
+          "type": "image",
+          "image_id": "img_0008_01",
+          "image_path": "/home/m-srihari/Desktop/HCL DEMO/RAG PIPELINE/output/images/doc_5a6cd39b8d9a_page8_img1.png",
+          "alt_text": null
+        },
+        {
+          "type": "paragraph",
+          "text": "Figure 1-9. Embeddings of words that are similar will be close to each other in dimen‐ sional space."
+        },
+        {
+          "type": "paragraph",
+          "text": "Types of Embeddings"
+        },
+        {
+          "type": "paragraph",
+          "text": "There are many types of embeddings, like word embeddings and sentence embed‐ dings that are used to indicate different levels of abstractions (word versus sentence), as illustrated in Figure 1-10."
+        },
+        {
+          "type": "paragraph",
+          "text": "Bag-of-words, for instance, creates embeddings at a document level since it repre‐ sents the entire document. In contrast, word2vec generates embeddings for words only."
+        },
+        {
+          "type": "paragraph",
+          "text": "Throughout the book, embeddings will take on a central role as they are utilized in many use cases, such as classification (see Chapter 4), clustering (see Chapter 5), and semantic search and retrieval-augmented generation (see Chapter 8). In Chapter 2, we will take our first deep dive into token embeddings."
+        },
+        {
+          "type": "paragraph",
+          "text": "10 | Chapter 1: An Introduction to Large Language Models"
+        }
+      ]
+    },
+    {
+      "heading": null,
+      "heading_level": null,
+      "page_number": 9,
+      "slide_number": null,
+      "sheet_name": null,
+      "content": [
+        {
+          "type": "image",
+          "image_id": "img_0009_01",
+          "image_path": "/home/m-srihari/Desktop/HCL DEMO/RAG PIPELINE/output/images/doc_5a6cd39b8d9a_page9_img1.png",
+          "alt_text": null
+        },
+        {
+          "type": "paragraph",
+          "text": "Figure 1-10. Embeddings can be created for different types of input."
+        },
+        {
+          "type": "paragraph",
+          "text": "Encoding and Decoding Context with Attention"
+        },
+        {
+          "type": "paragraph",
+          "text": "The training process of word2vec creates static, downloadable representations of words. For instance, the word “bank” will always have the same embedding regardless of the context in which it is used. However, “bank” can refer to both a financial bank as well as the bank of a river. Its meaning, and therefore its embeddings, should change depending on the context."
+        },
+        {
+          "type": "paragraph",
+          "text": "A step in encoding this text was achieved through recurrent neural networks (RNNs). These are variants of neural networks that can model sequences as an additional input."
+        },
+        {
+          "type": "paragraph",
+          "text": "To do so, these RNNs are used for two tasks, encoding or representing an input sentence and decoding or generating an output sentence. Figure 1-11 illustrates this concept by showing how a sentence like “I love llamas” gets translated to the Dutch “Ik hou van lama’s.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "A Recent History of Language AI | 11"
+        }
+      ]
+    },
+    {
+      "heading": null,
+      "heading_level": null,
+      "page_number": 10,
+      "slide_number": null,
+      "sheet_name": null,
+      "content": [
+        {
+          "type": "image",
+          "image_id": "img_0010_01",
+          "image_path": "/home/m-srihari/Desktop/HCL DEMO/RAG PIPELINE/output/images/doc_5a6cd39b8d9a_page10_img1.png",
+          "alt_text": null
+        },
+        {
+          "type": "paragraph",
+          "text": "Figure 1-11. Two recurrent neural networks (decoder and encoder) translating an input sequence from English to Dutch."
+        },
+        {
+          "type": "paragraph",
+          "text": "Each step in this architecture is autoregressive. When generating the next word, this architecture needs to consume all previously generated words, as shown in Figure 1-12."
+        },
+        {
+          "type": "image",
+          "image_id": "img_0010_02",
+          "image_path": "/home/m-srihari/Desktop/HCL DEMO/RAG PIPELINE/output/images/doc_5a6cd39b8d9a_page10_img2.png",
+          "alt_text": null
+        },
+        {
+          "type": "paragraph",
+          "text": "Figure 1-12. Each previous output token is used as input to generate the next token."
+        },
+        {
+          "type": "paragraph",
+          "text": "The encoding step aims to represent the input as well as possible, generating the context in the form of an embedding, which serves as the input for the decoder. To generate this representation, it takes embeddings as its inputs for words, which means we can use word2vec for the initial representations. In Figure 1-13, we can observe this process. Note how the inputs are processed sequentially, one at a time, as well as the output."
+        },
+        {
+          "type": "paragraph",
+          "text": "12 | Chapter 1: An Introduction to Large Language Models"
+        }
+      ]
+    },
+    {
+      "heading": null,
+      "heading_level": null,
+      "page_number": 11,
+      "slide_number": null,
+      "sheet_name": null,
+      "content": [
+        {
+          "type": "image",
+          "image_id": "img_0011_01",
+          "image_path": "/home/m-srihari/Desktop/HCL DEMO/RAG PIPELINE/output/images/doc_5a6cd39b8d9a_page11_img1.png",
+          "alt_text": null
+        },
+        {
+          "type": "paragraph",
+          "text": "Figure 1-13. Using word2vec embeddings, a context embedding is generated that repre‐ sents the entire sequence."
+        },
+        {
+          "type": "paragraph",
+          "text": "This context embedding, however, makes it difficult to deal with longer sentences since it is merely a single embedding representing the entire input. In 2014, a solution 4 called attention was introduced that highly improved upon the original architecture. Attention allows a model to focus on parts of the input sequence that are relevant to one another (“attend” to each other) and amplify their signal, as shown in Fig‐ ure 1-14. Attention selectively determines which words are most important in a given sentence."
+        },
+        {
+          "type": "paragraph",
+          "text": "For instance, the output word “lama’s” is Dutch for “llamas,” which is why the atten‐ tion between both is high. Similarly, the words “lama’s” and “I” have lower attention since they aren’t as related. In Chapter 3, we will go more in depth on the attention mechanism."
+        },
+        {
+          "type": "paragraph",
+          "text": "4Dzmitry Bahdanau, Kyunghyun Cho, and Yoshua Bengio. “Neural machine translation by jointly learning to align and translate.” arXiv preprint arXiv:1409.0473 (2014)."
+        },
+        {
+          "type": "paragraph",
+          "text": "A Recent History of Language AI | 13"
+        }
+      ]
+    },
+    {
+      "heading": null,
+      "heading_level": null,
+      "page_number": 12,
+      "slide_number": null,
+      "sheet_name": null,
+      "content": [
+        {
+          "type": "image",
+          "image_id": "img_0012_01",
+          "image_path": "/home/m-srihari/Desktop/HCL DEMO/RAG PIPELINE/output/images/doc_5a6cd39b8d9a_page12_img1.png",
+          "alt_text": null
+        },
+        {
+          "type": "paragraph",
+          "text": "Figure 1-14. Attention allows a model to “attend” to certain parts of sequences that might relate more or less to one another."
+        },
+        {
+          "type": "paragraph",
+          "text": "By adding these attention mechanisms to the decoder step, the RNN can generate signals for each input word in the sequence related to the potential output. Instead of passing only a context embedding to the decoder, the hidden states of all input words are passed. This process is demonstrated in Figure 1-15."
+        },
+        {
+          "type": "image",
+          "image_id": "img_0012_02",
+          "image_path": "/home/m-srihari/Desktop/HCL DEMO/RAG PIPELINE/output/images/doc_5a6cd39b8d9a_page12_img2.png",
+          "alt_text": null
+        },
+        {
+          "type": "paragraph",
+          "text": "Figure 1-15. After generating the words “Ik,” “hou,” and “van,” the attention mechanism of the decoder enables it to focus on the word “llamas” before it generates the Dutch translation (“lama’s”)."
+        },
+        {
+          "type": "paragraph",
+          "text": "As a result, during the generation of “Ik hou van lama’s,” the RNN keeps track of the words it mostly attends to perform the translation. Compared to word2vec, this architecture allows for representing the sequential nature of text and the context in which it appears by “attending” to the entire sentence. This sequential nature, however, precludes parallelization during training of the model."
+        },
+        {
+          "type": "paragraph",
+          "text": "14 | Chapter 1: An Introduction to Large Language Models"
+        }
+      ]
+    },
+    {
+      "heading": null,
+      "heading_level": null,
+      "page_number": 13,
+      "slide_number": null,
+      "sheet_name": null,
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "Attention Is All You Need"
+        },
+        {
+          "type": "paragraph",
+          "text": "The true power of attention, and what drives the amazing abilities of large lan‐ guage models, was first explored in the well-known “Attention is all you need” paper released in 2017.5 The authors proposed a network architecture called the Transformer, which was solely based on the attention mechanism and removed the recurrence network that we saw previously. Compared to the recurrence network, the Transformer could be trained in parallel, which tremendously sped up training."
+        },
+        {
+          "type": "paragraph",
+          "text": "In the Transformer, encoding and decoder components are stacked on top of each other, as illustrated in Figure 1-16. This architecture remains autoregressive, needing to consume each generated word before creating a new word."
+        },
+        {
+          "type": "image",
+          "image_id": "img_0013_01",
+          "image_path": "/home/m-srihari/Desktop/HCL DEMO/RAG PIPELINE/output/images/doc_5a6cd39b8d9a_page13_img1.png",
+          "alt_text": null
+        },
+        {
+          "type": "paragraph",
+          "text": "Figure 1-16. The Transformer is a combination of stacked encoder and decoder blocks where the input flows through each encoder and decoder."
+        },
+        {
+          "type": "paragraph",
+          "text": "Now, both the encoder and decoder blocks would revolve around attention instead of leveraging an RNN with attention features. The encoder block in the Transformer consists of two parts, self-attention and a feedforward neural network, which are shown in Figure 1-17."
+        },
+        {
+          "type": "paragraph",
+          "text": "5Ashish Vaswani et al. “Attention is all you need.” Advances in Neural Information Processing Systems 30 (2017)."
+        },
+        {
+          "type": "paragraph",
+          "text": "A Recent History of Language AI | 15"
+        }
+      ]
+    },
+    {
+      "heading": null,
+      "heading_level": null,
+      "page_number": 14,
+      "slide_number": null,
+      "sheet_name": null,
+      "content": [
+        {
+          "type": "image",
+          "image_id": "img_0014_01",
+          "image_path": "/home/m-srihari/Desktop/HCL DEMO/RAG PIPELINE/output/images/doc_5a6cd39b8d9a_page14_img1.png",
+          "alt_text": null
+        },
+        {
+          "type": "paragraph",
+          "text": "Figure 1-17. An encoder block revolves around self-attention to generate intermediate representations."
+        },
+        {
+          "type": "paragraph",
+          "text": "Compared to previous methods of attention, self-attention can attend to different positions within a single sequence, thereby more easily and accurately representing the input sequence as illustrated in Figure 1-18. Instead of processing one token at a time, it can be used to look at the entire sequence in one go."
+        },
+        {
+          "type": "image",
+          "image_id": "img_0014_02",
+          "image_path": "/home/m-srihari/Desktop/HCL DEMO/RAG PIPELINE/output/images/doc_5a6cd39b8d9a_page14_img2.png",
+          "alt_text": null
+        },
+        {
+          "type": "paragraph",
+          "text": "Figure 1-18. Self-attention attends to all parts of the input sequence so that it can “look” both forward and back in a single sequence."
+        },
+        {
+          "type": "paragraph",
+          "text": "Compared to the encoder, the decoder has an additional layer that pays attention to the output of the encoder (to find the relevant parts of the input). As demonstrated in Figure 1-19, this process is similar to the RNN attention decoder that we discussed previously."
+        },
+        {
+          "type": "paragraph",
+          "text": "16 | Chapter 1: An Introduction to Large Language Models"
+        }
+      ]
+    },
+    {
+      "heading": null,
+      "heading_level": null,
+      "page_number": 15,
+      "slide_number": null,
+      "sheet_name": null,
+      "content": [
+        {
+          "type": "image",
+          "image_id": "img_0015_01",
+          "image_path": "/home/m-srihari/Desktop/HCL DEMO/RAG PIPELINE/output/images/doc_5a6cd39b8d9a_page15_img1.png",
+          "alt_text": null
+        },
+        {
+          "type": "paragraph",
+          "text": "Figure 1-19. The decoder has an additional attention layer that attends to the output of the encoder."
+        },
+        {
+          "type": "paragraph",
+          "text": "As shown in Figure 1-20, the self-attention layer in the decoder masks future posi‐ tions so it only attends to earlier positions to prevent leaking information when generating the output."
+        },
+        {
+          "type": "image",
+          "image_id": "img_0015_02",
+          "image_path": "/home/m-srihari/Desktop/HCL DEMO/RAG PIPELINE/output/images/doc_5a6cd39b8d9a_page15_img2.png",
+          "alt_text": null
+        },
+        {
+          "type": "paragraph",
+          "text": "Figure 1-20. Only attend to previous tokens to prevent “looking into the future.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "Together, these building blocks create the Transformer architecture and are the foun‐ dation of many impactful models in Language AI, such as BERT and GPT-1, which we cover later in this chapter. Throughout this book, most models that we will use are Transformer-based models."
+        },
+        {
+          "type": "paragraph",
+          "text": "A Recent History of Language AI | 17"
+        }
+      ]
+    },
+    {
+      "heading": null,
+      "heading_level": null,
+      "page_number": 16,
+      "slide_number": null,
+      "sheet_name": null,
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "There is much more to the Transformer architecture than what we explored thus far. In Chapters 2 and 3, we will go through the many reasons why Transformer models work so well, including multi-head attention, positional embeddings, and layer normalization."
+        },
+        {
+          "type": "paragraph",
+          "text": "Representation Models: Encoder-Only Models"
+        },
+        {
+          "type": "paragraph",
+          "text": "The original Transformer model is an encoder-decoder architecture that serves trans‐ lation tasks well but cannot easily be used for other tasks, like text classification."
+        },
+        {
+          "type": "paragraph",
+          "text": "In 2018, a new architecture called Bidirectional Encoder Representations from Trans‐ formers (BERT) was introduced that could be leveraged for a wide variety of tasks 6 and would serve as the foundation of Language AI for years to come. BERT is an encoder-only architecture that focuses on representing language, as illustrated in Figure 1-21. This means that it only uses the encoder and removes the decoder entirely."
+        },
+        {
+          "type": "image",
+          "image_id": "img_0016_01",
+          "image_path": "/home/m-srihari/Desktop/HCL DEMO/RAG PIPELINE/output/images/doc_5a6cd39b8d9a_page16_img1.png",
+          "alt_text": null
+        },
+        {
+          "type": "paragraph",
+          "text": "Figure 1-21. The architecture of a BERT base model with 12 encoders."
+        },
+        {
+          "type": "paragraph",
+          "text": "These encoder blocks are the same as we saw before: self-attention followed by [CLS] feedforward neural networks. The input contains an additional token, the  or classification token, which is used as the representation for the entire input. Often, [CLS] we use this  token as the input embedding for fine-tuning the model on specific tasks, like classification."
+        },
+        {
+          "type": "paragraph",
+          "text": "6Jacob Devlin et al. “BERT: Pre-training of deep bidirectional transformers for language understanding.” arXiv preprint arXiv:1810.04805 (2018)."
+        },
+        {
+          "type": "paragraph",
+          "text": "18 | Chapter 1: An Introduction to Large Language Models"
+        }
+      ]
+    },
+    {
+      "heading": null,
+      "heading_level": null,
+      "page_number": 17,
+      "slide_number": null,
+      "sheet_name": null,
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "Training these encoder stacks can be a difficult task that BERT approaches by adopt‐ ing a technique called masked language modeling (see Chapters 2 and 11). As shown in Figure 1-22, this method masks a part of the input for the model to predict. This prediction task is difficult but allows BERT to create more accurate (intermediate) representations of the input."
+        },
+        {
+          "type": "image",
+          "image_id": "img_0017_01",
+          "image_path": "/home/m-srihari/Desktop/HCL DEMO/RAG PIPELINE/output/images/doc_5a6cd39b8d9a_page17_img1.png",
+          "alt_text": null
+        },
+        {
+          "type": "paragraph",
+          "text": "Figure 1-22. Train a BERT model by using masked language modeling."
+        },
+        {
+          "type": "paragraph",
+          "text": "This architecture and training procedure makes BERT and related architectures incredible at representing contextual language. BERT-like models are commonly used for transfer learning, which involves first pretraining it for language modeling and then fine-tuning it for a specific task. For instance, by training BERT on the entirety of Wikipedia, it learns to understand the semantic and contextual nature of text. Then, as shown in Figure 1-23, we can use that pretrained model to fine-tune it for a specific task, like text classification."
+        },
+        {
+          "type": "image",
+          "image_id": "img_0017_02",
+          "image_path": "/home/m-srihari/Desktop/HCL DEMO/RAG PIPELINE/output/images/doc_5a6cd39b8d9a_page17_img2.png",
+          "alt_text": null
+        },
+        {
+          "type": "paragraph",
+          "text": "Figure 1-23. After pretraining BERT on masked language model, we fine-tune it for specific tasks."
+        },
+        {
+          "type": "paragraph",
+          "text": "A huge benefit of pretrained models is that most of the training is already done for us. Fine-tuning on specific tasks is generally less compute-intensive and requires less data. Moreover, BERT-like models generate embeddings at almost every step in their"
+        },
+        {
+          "type": "paragraph",
+          "text": "A Recent History of Language AI | 19"
+        }
+      ]
+    },
+    {
+      "heading": null,
+      "heading_level": null,
+      "page_number": 18,
+      "slide_number": null,
+      "sheet_name": null,
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "architecture. This also makes BERT models feature extraction machines without the need to fine-tune them on a specific task."
+        },
+        {
+          "type": "paragraph",
+          "text": "Encoder-only models, like BERT, will be used in many parts of the book. For years, they have been and are still used for common tasks, including classification tasks (see Chapter 4), clustering tasks (see Chapter 5), and semantic search (see Chapter 8)."
+        },
+        {
+          "type": "paragraph",
+          "text": "Throughout the book, we will refer to encoder-only models as representation models to differentiate them from decoder-only, which we refer to as generative models. Note that the main distinction does not lie between the underlying architecture and the way these models work. Representation models mainly focus on representing language, for instance, by creating embeddings, and typically do not generate text. In contrast, generative models focus primarily on generating text and typically are not trained to generate embeddings."
+        },
+        {
+          "type": "paragraph",
+          "text": "The distinction between representation and generative models and components will also be shown in most images. Representation models are teal with a small vector icon (to indicate its focus on vectors and embeddings) whilst generative models are pink with a small chat icon (to indicate its generative capabilities)."
+        },
+        {
+          "type": "paragraph",
+          "text": "Generative Models: Decoder-Only Models"
+        },
+        {
+          "type": "paragraph",
+          "text": "Similar to the encoder-only architecture of BERT, a decoder-only architecture was 7 proposed in 2018 to target generative tasks. This architecture was called a Generative Pre-trained Transformer (GPT) for its generative capabilities (it’s now known as GPT-1 to distinguish it from later versions). As shown in Figure 1-24, it stacks decoder blocks similar to the encoder-stacked architecture of BERT."
+        },
+        {
+          "type": "paragraph",
+          "text": "GPT-1 was trained on a corpus of 7,000 books and Common Crawl, a large dataset of web pages. The resulting model consisted of 117 million parameters. Each parameter is a numerical value that represents the model’s understanding of language."
+        },
+        {
+          "type": "paragraph",
+          "text": "If everything remains the same, we expect more parameters to greatly influence the capabilities and performance of language models. Keeping this in mind, we saw larger and larger models being released at a steady pace. As illustrated in Figure 1-25, GPT-2 89 had 1.5 billion parameters and GPT-3 used 175 billion parameters quickly followed."
+        },
+        {
+          "type": "paragraph",
+          "text": "7Alec Radford et al. “Improving language understanding by generative pre-training”, (2018). 8Alec Radford et al. “Language models are unsupervised multitask learners.” OpenAI Blog 1.8 (2019): 9. 9Tom Brown et al. “Language models are few-shot learners.” Advances in Neural Information Processing Systems 33 (2020): 1877–1901."
+        },
+        {
+          "type": "paragraph",
+          "text": "20 | Chapter 1: An Introduction to Large Language Models"
+        }
+      ]
+    },
+    {
+      "heading": null,
+      "heading_level": null,
+      "page_number": 19,
+      "slide_number": null,
+      "sheet_name": null,
+      "content": [
+        {
+          "type": "image",
+          "image_id": "img_0019_01",
+          "image_path": "/home/m-srihari/Desktop/HCL DEMO/RAG PIPELINE/output/images/doc_5a6cd39b8d9a_page19_img1.png",
+          "alt_text": null
+        },
+        {
+          "type": "paragraph",
+          "text": "Figure 1-24. The architecture of a GPT-1. It uses a decoder-only architecture and removes the encoder-attention block."
+        },
+        {
+          "type": "image",
+          "image_id": "img_0019_02",
+          "image_path": "/home/m-srihari/Desktop/HCL DEMO/RAG PIPELINE/output/images/doc_5a6cd39b8d9a_page19_img2.png",
+          "alt_text": null
+        },
+        {
+          "type": "paragraph",
+          "text": "Figure 1-25. GPT models quickly grew in size with each iteration."
+        },
+        {
+          "type": "paragraph",
+          "text": "A Recent History of Language AI | 21"
+        }
+      ]
+    },
+    {
+      "heading": null,
+      "heading_level": null,
+      "page_number": 20,
+      "slide_number": null,
+      "sheet_name": null,
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "These generative decoder-only models, especially the “larger” models, are commonly referred to as large language models (LLMs). As we will discuss later in this chapter, the term LLM is not only reserved for generative models (decoder-only) but also representation models (encoder-only)."
+        },
+        {
+          "type": "paragraph",
+          "text": "Generative LLMs, as sequence-to-sequence machines, take in some text and attempt to autocomplete it. Although a handy feature, their true power shone from being trained as a chatbot. Instead of completing a text, what if they could be trained to answer questions? By fine-tuning these models, we can create instruct or chat models that can follow directions."
+        },
+        {
+          "type": "paragraph",
+          "text": "As illustrated in Figure 1-26, the resulting model could take in a user query (prompt) and output a response that would most likely follow that prompt. As such, you will often hear that generative models are completion models."
+        },
+        {
+          "type": "image",
+          "image_id": "img_0020_01",
+          "image_path": "/home/m-srihari/Desktop/HCL DEMO/RAG PIPELINE/output/images/doc_5a6cd39b8d9a_page20_img1.png",
+          "alt_text": null
+        },
+        {
+          "type": "paragraph",
+          "text": "Figure 1-26. Generative LLMs take in some input and try to complete it. With instruct models, this is more than just autocomplete and attempts to answer the question."
+        },
+        {
+          "type": "paragraph",
+          "text": "A vital part of these completion models is something called the context length or context window. The context length represents the maximum number of tokens the model can process, as shown in Figure 1-27. A large context window allows entire documents to be passed to the LLM. Note that due to the autoregressive nature of these models, the current context length will increase as new tokens are generated."
+        },
+        {
+          "type": "paragraph",
+          "text": "22 | Chapter 1: An Introduction to Large Language Models"
+        }
+      ]
+    },
+    {
+      "heading": null,
+      "heading_level": null,
+      "page_number": 21,
+      "slide_number": null,
+      "sheet_name": null,
+      "content": [
+        {
+          "type": "image",
+          "image_id": "img_0021_01",
+          "image_path": "/home/m-srihari/Desktop/HCL DEMO/RAG PIPELINE/output/images/doc_5a6cd39b8d9a_page21_img1.png",
+          "alt_text": null
+        },
+        {
+          "type": "paragraph",
+          "text": "Figure 1-27. The context length is the maximum context an LLM can handle."
+        },
+        {
+          "type": "paragraph",
+          "text": "The Year of Generative AI"
+        },
+        {
+          "type": "paragraph",
+          "text": "LLMs had a tremendous impact on the field and led some to call 2023 The Year of Generative AI with the release, adoption, and media coverage of ChatGPT (GPT-3.5). When we refer to ChatGPT, we are actually talking about the product and not the underlying model. When it was first released, it was powered by the GPT-3.5 LLM and has since then grown to include several more performant variants, such as 10 GPT-4."
+        },
+        {
+          "type": "paragraph",
+          "text": "GPT-3.5 was not the only model that made its impact in the Year of Generative AI. As illustrated in Figure 1-28, both open source and proprietary LLMs have made their way to the people at an incredible pace. These open source base models are often referred to as foundation models and can be fine-tuned for specific tasks, like following instructions."
+        },
+        {
+          "type": "paragraph",
+          "text": "10OpenAI, “Gpt-4 technical report.” arXiv preprint arXiv:2303.08774 (2023)."
+        },
+        {
+          "type": "paragraph",
+          "text": "A Recent History of Language AI | 23"
+        }
+      ]
+    },
+    {
+      "heading": null,
+      "heading_level": null,
+      "page_number": 22,
+      "slide_number": null,
+      "sheet_name": null,
+      "content": [
+        {
+          "type": "image",
+          "image_id": "img_0022_01",
+          "image_path": "/home/m-srihari/Desktop/HCL DEMO/RAG PIPELINE/output/images/doc_5a6cd39b8d9a_page22_img1.png",
+          "alt_text": null
+        },
+        {
+          "type": "paragraph",
+          "text": "Figure 1-28. A comprehensive view into the Year of Generative AI. Note that many models are still missing from this overview!"
+        },
+        {
+          "type": "paragraph",
+          "text": "Apart from the widely popular Transformer architecture, new promising architec‐ 11,1213 tures have emerged such as Mamba and RWKV. These novel architectures attempt to reach Transformer-level performance with additional advantages, like larger context windows or faster inference."
+        },
+        {
+          "type": "paragraph",
+          "text": "These developments exemplify the evolution of the field and showcase 2023 as a truly hectic year for AI. It took all we had to just keep up with the many developments, both within and outside of Language AI."
+        },
+        {
+          "type": "paragraph",
+          "text": "As such, this book explores more than just the latest LLMs. We will explore how other models, such as embedding models, encoder-only models, and even bag-of- words can be used to empower LLMs."
+        },
+        {
+          "type": "paragraph",
+          "text": "11Albert Gu and Tri Dao. “Mamba: Linear-time sequence modeling with selective state spaces.” arXiv preprint arXiv:2312.00752 (2023). 12See “A Visual Guide to Mamba and State Space Models” for an illustrated and visual guide to Mamba as an alternative to the Transformer architecture. 13Bo Peng et al. “RWKV: Reinventing RNNs for the transformer era.” arXiv preprint arXiv:2305.13048 (2023)."
+        },
+        {
+          "type": "paragraph",
+          "text": "24 | Chapter 1: An Introduction to Large Language Models"
+        }
+      ]
+    },
+    {
+      "heading": null,
+      "heading_level": null,
+      "page_number": 23,
+      "slide_number": null,
+      "sheet_name": null,
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "The Moving Definition of a “Large Language Model”"
+        },
+        {
+          "type": "paragraph",
+          "text": "In our travels through the recent history of Language AI, we observed that primarily generative decoder-only (Transformer) models are commonly referred to as large language models. Especially if they are considered to be “large.” In practice, this seems like a rather constrained description!"
+        },
+        {
+          "type": "paragraph",
+          "text": "What if we create a model with the same capabilities as GPT-3 but 10 times smaller? Would such a model fall outside the “large” language model categorization?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Similarly, what if we released a model as big as GPT-4 that can perform accurate text classification but does not have any generative capabilities? Would it still qualify as a large “language model” if its primary function is not language generation, even though it still represents text?"
+        },
+        {
+          "type": "paragraph",
+          "text": "The problem with these kinds of definitions is that we exclude capable models. What name we give one model or the other does not change how it behaves."
+        },
+        {
+          "type": "paragraph",
+          "text": "Since the definition of the term “large language model” tends to evolve with the release of new models, we want to be explicit in what it means for this book. “Large” is arbitrary and what might be considered a large model today could be small tomor‐ row. There are currently many names for the same thing and to us, “large language models” are also models that do not generate text and can be run on consumer hardware."
+        },
+        {
+          "type": "paragraph",
+          "text": "As such, aside from covering generative models, this book will also cover models with fewer than 1 billion parameters that do not generate text. We will explore how other models, such as embedding models, representation models, and even bag-of-words can be used to empower LLMs."
+        },
+        {
+          "type": "paragraph",
+          "text": "The Training Paradigm of Large Language Models"
+        },
+        {
+          "type": "paragraph",
+          "text": "Traditional machine learning generally involves training a model for a specific task, like classification. As shown in Figure 1-29, we consider this to be a one-step process."
+        },
+        {
+          "type": "image",
+          "image_id": "img_0023_01",
+          "image_path": "/home/m-srihari/Desktop/HCL DEMO/RAG PIPELINE/output/images/doc_5a6cd39b8d9a_page23_img1.png",
+          "alt_text": null
+        },
+        {
+          "type": "paragraph",
+          "text": "Figure 1-29. Traditional machine learning involves a single step: training a model for a specific target task, like classification or regression."
+        },
+        {
+          "type": "paragraph",
+          "text": "The Training Paradigm of Large Language Models | 25"
+        }
+      ]
+    },
+    {
+      "heading": null,
+      "heading_level": null,
+      "page_number": 24,
+      "slide_number": null,
+      "sheet_name": null,
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "Creating LLMs, in contrast, typically consists of at least two steps:"
+        },
+        {
+          "type": "paragraph",
+          "text": "Language modeling The first step, called pretraining, takes the majority of computation and training time. An LLM is trained on a vast corpus of internet text allowing the model to learn grammar, context, and language patterns. This broad training phase is not yet directed toward specific tasks or applications beyond predicting the next word. The resulting model is often referred to as a foundation model or base model. These models generally do not follow instructions."
+        },
+        {
+          "type": "paragraph",
+          "text": "Fine-tuning The second step, fine-tuning or sometimes post-training, involves using the previ‐ ously trained model and further training it on a narrower task. This allows the LLM to adapt to specific tasks or to exhibit desired behavior. For example, we could fine-tune a base model to perform well on a classification task or to follow instructions. It saves massive amounts of resources because the pretraining phase is quite costly and generally requires data and computing resources that are out of the reach of most people and organizations. For instance, Llama 2 has 14 been trained on a dataset containing 2 trillion tokens. Imagine the compute necessary to create that model! In Chapter 12, we will go over several methods for fine-tuning foundation models on your dataset."
+        },
+        {
+          "type": "paragraph",
+          "text": "Any model that goes through the first step, pretraining, we consider a pretrained model, which also includes fine-tuned models. This two-step approach of training is visualized in Figure 1-30."
+        },
+        {
+          "type": "image",
+          "image_id": "img_0024_01",
+          "image_path": "/home/m-srihari/Desktop/HCL DEMO/RAG PIPELINE/output/images/doc_5a6cd39b8d9a_page24_img1.png",
+          "alt_text": null
+        },
+        {
+          "type": "paragraph",
+          "text": "Figure 1-30. Compared to traditional machine learning, LLM training takes a multistep approach."
+        },
+        {
+          "type": "paragraph",
+          "text": "Additional fine-tuning steps can be added to further align the model with the user’s preferences, as we will explore in Chapter 12."
+        },
+        {
+          "type": "paragraph",
+          "text": "14Hugo Touvron et al. “Llama 2: Open foundation and fine-tuned chat models.” arXiv preprint arXiv:2307.09288 (2023)."
+        },
+        {
+          "type": "paragraph",
+          "text": "26 | Chapter 1: An Introduction to Large Language Models"
+        }
+      ]
+    },
+    {
+      "heading": null,
+      "heading_level": null,
+      "page_number": 25,
+      "slide_number": null,
+      "sheet_name": null,
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "Large Language Model Applications: What Makes Them"
+        },
+        {
+          "type": "paragraph",
+          "text": "So Useful?"
+        },
+        {
+          "type": "paragraph",
+          "text": "The nature of LLMs makes them suitable for a wide range of tasks. With text genera‐ tion and prompting, it almost seems as if your imagination is the limit. To illustrate, let’s explore some common tasks and techniques:"
+        },
+        {
+          "type": "paragraph",
+          "text": "Detecting whether a review left by a customer is positive or negative This is (supervised) classification and can be handled with both encoder- and decoder-only models either with pretrained models (see Chapter 4) or by fine- tuning models (see Chapter 11)."
+        },
+        {
+          "type": "paragraph",
+          "text": "Developing a system for finding common topics in ticket issues This is (unsupervised) classification for which we have no predefined labels. We can leverage encoder-only models to perform the classification itself and decoder-only models for labeling the topics (see Chapter 5)."
+        },
+        {
+          "type": "paragraph",
+          "text": "Building a system for retrieval and inspection of relevant documents A major component of language model systems is their ability to add external resources of information. Using semantic search, we can build systems that allow us to easily access and find information for an LLM to use (see Chapter 8). Improve your system by creating or fine-tuning a custom embedding model (see Chapter 12)."
+        },
+        {
+          "type": "paragraph",
+          "text": "Constructing an LLM chatbot that can leverage external resources, such as tools and documents This is a combination of techniques that demonstrates how the true power of LLMs can be found through additional components. Methods such as prompt engineering (see Chapter 6), retrieval-augmented generation (see Chapter 8), and fine-tuning an LLM (see Chapter 12) are all pieces of the LLM puzzle."
+        },
+        {
+          "type": "paragraph",
+          "text": "Constructing an LLM capable of writing recipes based on a picture showing the products in your fridge This is a multimodal task where the LLM takes in an image and reasons about what it sees (see Chapter 9). LLMs are being adapted to other modalities, such as Vision, which opens a wide variety of interesting use cases."
+        },
+        {
+          "type": "paragraph",
+          "text": "LLM applications are incredibly satisfying to create since they are partially bounded by the things you can imagine. As these models grow more accurate, using them in practice for creative use cases such as role-playing and writing children’s books simply becomes more and more fun."
+        },
+        {
+          "type": "paragraph",
+          "text": "Large Language Model Applications: What Makes Them So Useful? | 27"
+        }
+      ]
+    },
+    {
+      "heading": null,
+      "heading_level": null,
+      "page_number": 26,
+      "slide_number": null,
+      "sheet_name": null,
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "Responsible LLM Development and Usage"
+        },
+        {
+          "type": "paragraph",
+          "text": "The impact of LLMs has been and likely continues to be significant due to their wide‐ spread adoption. As we explore the incredible capabilities of LLMs it is important to keep their societal and ethical implications in mind. Several key points to consider:"
+        },
+        {
+          "type": "paragraph",
+          "text": "Bias and fairness LLMs are trained on large amounts of data that might contain biases. LLMs might learn from these biases, start to reproduce them, and potentially amplify them. Since the data on which LLMs are trained are seldom shared, it remains unclear what potential biases they might contain unless you try them out."
+        },
+        {
+          "type": "paragraph",
+          "text": "Transparency and accountability Due to LLMs’ incredible capabilities, it is not always clear when you are talking with a human or an LLM. As such, the usage of LLMs when interacting with humans can have unintended consequences when there is no human in the loop. For instance, LLM-based applications used in the medical field might be regulated as medical devices since they could affect a patient’s well-being."
+        },
+        {
+          "type": "paragraph",
+          "text": "Generating harmful content An LLM does not necessarily generate ground-truth content and might confi‐ dently output incorrect text. Moreover, they can be used to generate fake news, articles, and other misleading sources of information."
+        },
+        {
+          "type": "paragraph",
+          "text": "Intellectual property Is the output of an LLM your intellectual property or that of the LLM’s creator? When the output is similar to a phrase in the training data, does the intellectual property belong to the author of that phrase? Without access to the training data it remains unclear when copyrighted material is being used by the LLM."
+        },
+        {
+          "type": "paragraph",
+          "text": "Regulation Due to the enormous impact of LLMs, governments are starting to regulate commercial applications. An example is the European AI Act, which regulates the development and deployment of foundation models including LLMs."
+        },
+        {
+          "type": "paragraph",
+          "text": "As you develop and use LLMs, we want to stress the importance of ethical considera‐ tions and urge you to learn more about the safe and responsible use of LLMs and AI systems in general."
+        },
+        {
+          "type": "paragraph",
+          "text": "Limited Resources Are All You Need"
+        },
+        {
+          "type": "paragraph",
+          "text": "The compute resources that we have referenced several times thus far generally relate to the GPU(s) you have available on your system. A powerful GPU (graphics card) will make both training and using LLMs much more efficient and faster."
+        },
+        {
+          "type": "paragraph",
+          "text": "28 | Chapter 1: An Introduction to Large Language Models"
+        }
+      ]
+    },
+    {
+      "heading": null,
+      "heading_level": null,
+      "page_number": 27,
+      "slide_number": null,
+      "sheet_name": null,
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "In choosing a GPU, an important component is the amount of VRAM (video random-access memory) you have available. This refers to the amount of memory you have available on your GPU. In practice, the more VRAM you have the better. The reason for this is that some models simply cannot be used at all if you do not have sufficient VRAM."
+        },
+        {
+          "type": "paragraph",
+          "text": "Because training and fine-tuning LLMs can be an expensive process, GPU-wise, those without a powerful GPU have often been referred to as the GPU-poor. This illustrates the battle for computing resources to train these huge models. To create the Llama 2 family of models, for example, Meta used A100-80 GB GPUs. Assuming renting such a GPU would cost $1.50/hr, the total costs of creating these models would exceed 15 $5,000,000!"
+        },
+        {
+          "type": "paragraph",
+          "text": "Unfortunately, there is no single rule to determine exactly how much VRAM you need for a specific model. It depends on the model’s architecture and size, compres‐ sion technique, context size, backend for running the model, etc."
+        },
+        {
+          "type": "paragraph",
+          "text": "This book is for the GPU-poor! We will use models that users can run without the most expensive GPU(s) available or a big budget. To do so, we will make all the code available in Google Colab instances. At the time of writing, a free instance of Google Colab will net you a T4 GPU with 16 GB VRAM, which is the minimum amount of VRAM that we suggest."
+        },
+        {
+          "type": "paragraph",
+          "text": "Interfacing with Large Language Models"
+        },
+        {
+          "type": "paragraph",
+          "text": "Interfacing with LLMs is a vital component of not only using them but also develop‐ ing an understanding of their inner workings. Due to the many developments in the field, there has been an abundance of techniques, methods, and packages for communicating with LLMs. Throughout the book, we intend to explore the most common techniques for doing so, including using both proprietary (closed source) and publicly available open models."
+        },
+        {
+          "type": "paragraph",
+          "text": "Proprietary, Private Models"
+        },
+        {
+          "type": "paragraph",
+          "text": "Closed source LLMs are models that do not have their weights and architecture shared with the public. They are developed by specific organizations with their underlying code being kept secret. Examples of such models include OpenAI’s GPT-4 and Anthropic’s Claude. These proprietary models are generally backed by significant commercial support and have been developed and integrated within their services."
+        },
+        {
+          "type": "paragraph",
+          "text": "15The models were trained for 3,311,616 GPU hours, which refers to the amount of time it takes to train a model on a GPU, multiplied by the number of GPUs available."
+        },
+        {
+          "type": "paragraph",
+          "text": "Interfacing with Large Language Models | 29"
+        }
+      ]
+    },
+    {
+      "heading": null,
+      "heading_level": null,
+      "page_number": 28,
+      "slide_number": null,
+      "sheet_name": null,
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "You can access these models through an interface that communicates with the LLM, called an API (application programming interface), as illustrated in Figure 1-31. For instance, to use ChatGPT in Python you can use OpenAI’s package to interface with the service without directly accessing it."
+        },
+        {
+          "type": "image",
+          "image_id": "img_0028_02",
+          "image_path": "/home/m-srihari/Desktop/HCL DEMO/RAG PIPELINE/output/images/doc_5a6cd39b8d9a_page28_img2.png",
+          "alt_text": null
+        },
+        {
+          "type": "paragraph",
+          "text": "Figure 1-31. Closed source LLMs are accessed by an interface (API). As a result, details of the LLM itself, including its code and architecture are not shared with the user."
+        },
+        {
+          "type": "paragraph",
+          "text": "A huge benefit of proprietary models is that the user does not need to have a strong GPU to use the LLM. The provider takes care of hosting and running the model and generally has more computing available. There is no expertise necessary concerning hosting and using the model, which lowers the barrier to entry significantly. More‐ over, these models tend to be more performant than their open source counterparts due to the significant investment from these organizations."
+        },
+        {
+          "type": "paragraph",
+          "text": "A downside to this is that it can be a costly service. The provider manages the risk and costs of hosting the LLM, which often translates to a paid service. Moreover, since there is no direct access to the model, there is no method to fine-tune it yourself. Lastly, your data is shared with the provider, which is not desirable in many common use cases, such as sharing patient data."
+        },
+        {
+          "type": "paragraph",
+          "text": "Open Models"
+        },
+        {
+          "type": "paragraph",
+          "text": "Open LLMs are models that share their weights and architecture with the public to use. They are still developed by specific organizations but often share their code for creating or running the model locally—with varying levels of licensing that may or may not allow commercial usage of the model. Cohere’s Command R, the Mistral models, Microsoft’s Phi, and Meta’s Llama models are all examples of open models."
+        },
+        {
+          "type": "image",
+          "image_id": "img_0028_01",
+          "image_path": "/home/m-srihari/Desktop/HCL DEMO/RAG PIPELINE/output/images/doc_5a6cd39b8d9a_page28_img1.png",
+          "alt_text": null
+        },
+        {
+          "type": "paragraph",
+          "text": "There are ongoing discussions as to what truly represents an open source model. For instance, some publicly shared models have a permissive commercial license, which means that the model cannot be used for commercial purposes. For many, this is not the true definition of open source, which states that using these models should not have any restrictions. Similarly, the data on which a model is trained as well as its source code are seldom shared."
+        },
+        {
+          "type": "paragraph",
+          "text": "30 | Chapter 1: An Introduction to Large Language Models"
+        }
+      ]
+    },
+    {
+      "heading": null,
+      "heading_level": null,
+      "page_number": 29,
+      "slide_number": null,
+      "sheet_name": null,
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "You can download these models and use them on your device as long as you have a powerful GPU that can handle these kinds of models, as shown in Figure 1-32."
+        },
+        {
+          "type": "image",
+          "image_id": "img_0029_01",
+          "image_path": "/home/m-srihari/Desktop/HCL DEMO/RAG PIPELINE/output/images/doc_5a6cd39b8d9a_page29_img1.png",
+          "alt_text": null
+        },
+        {
+          "type": "paragraph",
+          "text": "Figure 1-32. Open source LLMs are directly by the user. As a result, details of the LLM itself including its code and architecture are shared with the user."
+        },
+        {
+          "type": "paragraph",
+          "text": "A major advantage of these local models is that you, the user, have complete control over the model. You can use the model without depending on the API connection, fine-tune it, and run sensitive data through it. You are not dependent on any service and have complete transparency of the processes that lead to the output of the model. This benefit is enhanced by the large communities that enable these processes, such as Hugging Face, demonstrating the possibilities of collaborative efforts."
+        },
+        {
+          "type": "paragraph",
+          "text": "A downside is that you need powerful hardware to run these models and even more when training or fine-tuning them. Moreover, it requires specific knowledge to set up and use these models (which we will cover throughout this book)."
+        },
+        {
+          "type": "paragraph",
+          "text": "We generally prefer using open source models wherever we can. The freedom this gives to play around with options, explore the inner workings, and use the model locally arguably provides more benefits than using proprietary LLMs."
+        },
+        {
+          "type": "paragraph",
+          "text": "Open Source Frameworks"
+        },
+        {
+          "type": "paragraph",
+          "text": "Compared to closed source LLMs, open source LLMs require you to use certain pack‐ ages to run them. In 2023, many different packages and frameworks were released that, each in their own way, interact with and make use of LLMs. Wading through hundreds upon hundreds of potentially worthwhile frameworks is not the most enjoyable experience."
+        },
+        {
+          "type": "paragraph",
+          "text": "As a result, you might even miss your favorite framework in this book!"
+        },
+        {
+          "type": "paragraph",
+          "text": "Instead of attempting to cover every LLM framework in existence (there are too many, and they continue to grow in number), we aim to provide you with a solid foundation for leveraging LLMs. The idea is that after reading this book, you can easily pick up most other frameworks as they all work in a very similar manner."
+        },
+        {
+          "type": "paragraph",
+          "text": "The intuition that we attempt to realize is an important component of this. If you have an intuitive understanding of not only LLMs but also using them in practice with common frameworks, branching out to others should be a straightforward task."
+        },
+        {
+          "type": "paragraph",
+          "text": "Interfacing with Large Language Models | 31"
+        }
+      ]
+    },
+    {
+      "heading": null,
+      "heading_level": null,
+      "page_number": 30,
+      "slide_number": null,
+      "sheet_name": null,
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "More specifically, we focus on backend packages. These are packages without a GUI (graphical user interface) that are created for efficiently loading and running any LLM on your device, such as llama.cpp, LangChain, and the core of many frameworks, Hugging Face Transformers."
+        },
+        {
+          "type": "image",
+          "image_id": "img_0030_01",
+          "image_path": "/home/m-srihari/Desktop/HCL DEMO/RAG PIPELINE/output/images/doc_5a6cd39b8d9a_page30_img1.png",
+          "alt_text": null
+        },
+        {
+          "type": "paragraph",
+          "text": "We will mostly cover frameworks for interacting with large lan‐ guage models through code. Although it helps you learn the fundamentals of these frameworks, sometimes you just want a ChatGPT-like interface with a local LLM. Fortunately, there are many incredible frameworks that allow for this. A few examples include text-generation-webui, KoboldCpp, and LM Studio."
+        },
+        {
+          "type": "paragraph",
+          "text": "Generating Your First Text"
+        },
+        {
+          "type": "paragraph",
+          "text": "An important component of using language models is selecting them. The main source for finding and downloading LLMs is the Hugging Face Hub. Hugging Face is the organization behind the well-known Transformers package, which for years has driven the development of language models in general. As the name implies, the transformers package was built on top of the  framework that we discussed in “A Recent History of Language AI” on page 5."
+        },
+        {
+          "type": "paragraph",
+          "text": "At the time of writing, you will find more than 800,000 models on Hugging Face’s platform for many different purposes, from LLMs and computer vision models to models that work with audio and tabular data. Here, you can find almost any open source LLM."
+        },
+        {
+          "type": "paragraph",
+          "text": "Although we will explore all kinds of models throughout this book, let’s start our first lines of code with a generative model. The main generative model we use throughout the book is Phi-3-mini, which is a relatively small (3.8 billion parameters) but quite 16 performant model. Due to its small size, the model can be run on devices with less than 8 GB of VRAM. If you perform quantization, a type of compression that we will further discuss in Chapters 7 and 12, you can use even less than 6 GB of VRAM. Moreover, the model is licensed under the MIT license, which allows the model to be used for commercial purposes without constraints!"
+        },
+        {
+          "type": "paragraph",
+          "text": "Keep in mind that new and improved LLMs are frequently released. To ensure this book remains current, most examples are designed to work with any LLM. We’ll also highlight different models in the repository associated with this book for you to try out."
+        },
+        {
+          "type": "paragraph",
+          "text": "Let’s get started! When you use an LLM, two models are loaded:"
+        },
+        {
+          "type": "paragraph",
+          "text": "16Marah Abdin et al. “Phi-3 technical report: A highly capable language model locally on your phone.” arXiv preprint arXiv:2404.14219 (2024)."
+        },
+        {
+          "type": "paragraph",
+          "text": "32 | Chapter 1: An Introduction to Large Language Models"
+        }
+      ]
+    },
+    {
+      "heading": null,
+      "heading_level": null,
+      "page_number": 31,
+      "slide_number": null,
+      "sheet_name": null,
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "••The generative model itself ••Its underlying tokenizer"
+        },
+        {
+          "type": "paragraph",
+          "text": "The tokenizer is in charge of splitting the input text into tokens before feeding it to the generative model. You can find the tokenizer and model on the Hugging Face site and only need the corresponding IDs to be passed. In this case, we use “microsoft/ Phi-3-mini-4k-instruct” as the main path to the model."
+        },
+        {
+          "type": "paragraph",
+          "text": "transformers We can use  to load both the tokenizer and model. Note that we assume device_map=\"cuda\" you have an NVIDIA GPU () but you can choose a different device instead. If you do not have access to a GPU you can use the free Google Colab notebooks we made available in the repository of this book: from transformers import AutoModelForCausalLM, AutoTokenizer"
+        },
+        {
+          "type": "paragraph",
+          "text": "# Load model and tokenizer model = AutoModelForCausalLM.from_pretrained( \"microsoft/Phi-3-mini-4k-instruct\", device_map=\"cuda\", torch_dtype=\"auto\", trust_remote_code=True, ) tokenizer = AutoTokenizer.from_pretrained(\"microsoft/Phi-3-mini-4k-instruct\") Running the code will start downloading the model and depending on your internet connection can take a couple of minutes."
+        },
+        {
+          "type": "paragraph",
+          "text": "Although we now have enough to start generating text, there is a nice trick in trans‐ transformers.pipeline formers that simplifies the process, namely . It encapsulates the model, tokenizer, and text generation process into a single function:"
+        },
+        {
+          "type": "paragraph",
+          "text": "from transformers import pipeline"
+        },
+        {
+          "type": "paragraph",
+          "text": "# Create a pipeline generator = pipeline( \"text-generation\", model=model, tokenizer=tokenizer, return_full_text=False, max_new_tokens=500, do_sample=False ) The following parameters are worth mentioning:"
+        },
+        {
+          "type": "paragraph",
+          "text": "return_full_text False By setting this to , the prompt will not be returned but merely the output of the model."
+        },
+        {
+          "type": "paragraph",
+          "text": "Generating Your First Text | 33"
+        }
+      ]
+    },
+    {
+      "heading": null,
+      "heading_level": null,
+      "page_number": 32,
+      "slide_number": null,
+      "sheet_name": null,
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "max_new_tokens The maximum number of tokens the model will generate. By setting a limit, we prevent long and unwieldy output as some models might continue generating output until they reach their context window."
+        },
+        {
+          "type": "paragraph",
+          "text": "do_sample Whether the model uses a sampling strategy to choose the next token. By setting False this to , the model will always select the next most probable token. In Chapter 6, we explore several sampling parameters that invoke some creativity in the model’s output."
+        },
+        {
+          "type": "paragraph",
+          "text": "To generate our first text, let’s instruct the model to tell a joke about chickens. To do so, we format the prompt in a list of dictionaries where each dictionary relates to an entity in the conversation. Our role is that of “user” and we use the “content” key to define our prompt: # The prompt (user input / query) messages = [ {\"role\": \"user\", \"content\": \"Create a funny joke about chickens.\"} ]"
+        },
+        {
+          "type": "paragraph",
+          "text": "# Generate output output = generator(messages) print(output[0][\"generated_text\"])"
+        },
+        {
+          "type": "paragraph",
+          "text": "Why don't chickens like to go to the gym? Because they can't crack the egg- sistence of it!"
+        },
+        {
+          "type": "paragraph",
+          "text": "And that is it! The first text generated in this book was a decent joke about chickens."
+        },
+        {
+          "type": "paragraph",
+          "text": "Summary"
+        },
+        {
+          "type": "paragraph",
+          "text": "In this first chapter of the book, we delved into the revolutionary impact LLMs have had on the Language AI field. It has significantly changed our approach to tasks such as translation, classification, summarization, and more. Through a recent history of Language AI, we explored the fundamentals of several types of LLMs, from a simple bag-of-words representation to more complex representations using neural networks."
+        },
+        {
+          "type": "paragraph",
+          "text": "34 | Chapter 1: An Introduction to Large Language Models"
+        }
+      ]
+    },
+    {
+      "heading": null,
+      "heading_level": null,
+      "page_number": 33,
+      "slide_number": null,
+      "sheet_name": null,
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "We discussed the attention mechanism as a step toward encoding context within models, a vital component of what makes LLMs so capable. We touched on two main categories of models that use this incredible mechanism: representation models (encoder-only) like BERT and generative models (decoder-only) like the GPT family of models. Both categories are considered large language models throughout this book."
+        },
+        {
+          "type": "paragraph",
+          "text": "Overall, the chapter provided an overview of the landscape of Language AI, including its applications, societal and ethical implications, and the resources needed to run such models. We ended by generating our first text using Phi-3, a model that will be used throughout the book."
+        },
+        {
+          "type": "paragraph",
+          "text": "In the next two chapters, you will learn about some underlying processes. We start by exploring tokenization and embeddings in Chapter 2, two often underestimated but vital components of the Language AI field. What follows in Chapter 3 is an in-depth look into language models where you will discover the precise methods used for generating text."
+        },
+        {
+          "type": "paragraph",
+          "text": "Summary | 35"
+        }
+      ]
+    },
+    {
+      "heading": null,
+      "heading_level": null,
+      "page_number": 34,
+      "slide_number": null,
+      "sheet_name": null,
+      "content": []
+    },
+    {
+      "heading": null,
+      "heading_level": null,
+      "page_number": 35,
+      "slide_number": null,
+      "sheet_name": null,
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "CHAPTER 2"
+        },
+        {
+          "type": "paragraph",
+          "text": "Tokens and Embeddings"
+        },
+        {
+          "type": "paragraph",
+          "text": "Tokens and embeddings are two of the central concepts of using large language models (LLMs). As we’ve seen in the first chapter, they’re not only important to understanding the history of Language AI, but we cannot have a clear sense of how LLMs work, how they’re built, and where they will go in the future without a good sense of tokens and embeddings, as we can see in Figure 2-1."
+        },
+        {
+          "type": "image",
+          "image_id": "img_0035_01",
+          "image_path": "/home/m-srihari/Desktop/HCL DEMO/RAG PIPELINE/output/images/doc_5a6cd39b8d9a_page35_img1.png",
+          "alt_text": null
+        },
+        {
+          "type": "paragraph",
+          "text": "Figure 2-1. Language models deal with text in small chunks called tokens. For the lan‐ guage model to compute language, it needs to turn tokens into numeric representations called embeddings."
+        },
+        {
+          "type": "paragraph",
+          "text": "In this chapter, we look more closely at what tokens are and the tokenization meth‐ ods used to power LLMs. We will then dive into the famous word2vec embedding method that preceded modern-day LLMs and see how it’s extending the concept of token embeddings to build commercial recommendation systems that power a lot of the apps you use. Finally, we go from token embeddings into sentence or"
+        },
+        {
+          "type": "paragraph",
+          "text": "37"
+        }
+      ]
+    },
+    {
+      "heading": null,
+      "heading_level": null,
+      "page_number": 36,
+      "slide_number": null,
+      "sheet_name": null,
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "text embeddings, where a whole sentence or document can have one vector that represents it—enabling applications like semantic search and topic modeling that we see in Part II of this book."
+        },
+        {
+          "type": "paragraph",
+          "text": "LLM Tokenization"
+        },
+        {
+          "type": "paragraph",
+          "text": "The way the majority of people interact with language models, at the time of this writing, is through a web playground that presents a chat interface between the user and a language model. You may notice that a model does not produce its output response all at once; it actually generates one token at a time."
+        },
+        {
+          "type": "paragraph",
+          "text": "But tokens aren’t only the output of a model, they’re also the way in which the model sees its inputs. A text prompt sent to the model is first broken down into tokens, as we’ll now see."
+        },
+        {
+          "type": "paragraph",
+          "text": "How Tokenizers Prepare the Inputs to the Language Model"
+        },
+        {
+          "type": "paragraph",
+          "text": "Viewed from the outside, generative LLMs take an input prompt and generate a response, as we can see in Figure 2-2."
+        },
+        {
+          "type": "image",
+          "image_id": "img_0036_01",
+          "image_path": "/home/m-srihari/Desktop/HCL DEMO/RAG PIPELINE/output/images/doc_5a6cd39b8d9a_page36_img1.png",
+          "alt_text": null
+        },
+        {
+          "type": "paragraph",
+          "text": "Figure 2-2. High-level view of a language model and its input prompt."
+        },
+        {
+          "type": "paragraph",
+          "text": "Before the prompt is presented to the language model, however, it first has to go through a tokenizer that breaks it into pieces. You can find an example showing the tokenizer of GPT-4 on the OpenAI Platform. If we feed it the input text, it shows the output in Figure 2-3, where each token is shown in a different color."
+        },
+        {
+          "type": "paragraph",
+          "text": "38 | Chapter 2: Tokens and Embeddings"
+        }
+      ]
+    },
+    {
+      "heading": null,
+      "heading_level": null,
+      "page_number": 37,
+      "slide_number": null,
+      "sheet_name": null,
+      "content": [
+        {
+          "type": "image",
+          "image_id": "img_0037_01",
+          "image_path": "/home/m-srihari/Desktop/HCL DEMO/RAG PIPELINE/output/images/doc_5a6cd39b8d9a_page37_img1.png",
+          "alt_text": null
+        },
+        {
+          "type": "paragraph",
+          "text": "Figure 2-3. A tokenizer breaks down text into words or parts of words before the model processes the text. It does so according to a specific method and training procedure (from https://oreil.ly/ovUWO)."
+        },
+        {
+          "type": "paragraph",
+          "text": "Let’s look at a code example and interact with these tokens ourselves. Here we’ll be downloading an LLM and seeing how to tokenize the input before generating text with the LLM."
+        },
+        {
+          "type": "paragraph",
+          "text": "Downloading and Running an LLM"
+        },
+        {
+          "type": "paragraph",
+          "text": "Let’s start by loading our model and its tokenizer as we’ve done in Chapter 1: from transformers import AutoModelForCausalLM, AutoTokenizer"
+        },
+        {
+          "type": "paragraph",
+          "text": "# Load model and tokenizer model = AutoModelForCausalLM.from_pretrained( \"microsoft/Phi-3-mini-4k-instruct\", device_map=\"cuda\", torch_dtype=\"auto\", trust_remote_code=True, ) tokenizer = AutoTokenizer.from_pretrained(\"microsoft/Phi-3-mini-4k-instruct\")"
+        },
+        {
+          "type": "paragraph",
+          "text": "LLM Tokenization | 39"
+        }
+      ]
+    },
+    {
+      "heading": null,
+      "heading_level": null,
+      "page_number": 38,
+      "slide_number": null,
+      "sheet_name": null,
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "We can then proceed to the actual generation. We first declare our prompt, then tokenize it, then pass those tokens to the model, which generates its output. In this case, we’re asking the model to only generate 20 new tokens:"
+        },
+        {
+          "type": "paragraph",
+          "text": "prompt = \"Write an email apologizing to Sarah for the tragic gardening mishap. Explain how it happened.<|assistant|>\""
+        },
+        {
+          "type": "paragraph",
+          "text": "# Tokenize the input prompt input_ids = tokenizer(prompt, return_tensors=\"pt\").input_ids.to(\"cuda\")"
+        },
+        {
+          "type": "paragraph",
+          "text": "# Generate the text generation_output = model.generate( input_ids=input_ids, max_new_tokens=20 )"
+        },
+        {
+          "type": "paragraph",
+          "text": "# Print the output print(tokenizer.decode(generation_output[0]))"
+        },
+        {
+          "type": "paragraph",
+          "text": "Output:"
+        },
+        {
+          "type": "paragraph",
+          "text": "<s> Write an email apologizing to Sarah for the tragic gardening mishap. Explain how it happened.<|assistant|> Subject: My Sincere Apologies for the Gardening Mishap Dear"
+        },
+        {
+          "type": "paragraph",
+          "text": "The text in bold is the 20 tokens generated by the model."
+        },
+        {
+          "type": "paragraph",
+          "text": "Looking at the code, we can see that the model does not in fact receive the text prompt. Instead, the tokenizers processed the input prompt, and returned the infor‐ input_ids mation the model needed in the variable , which the model used as its input. input_ids Let’s print  to see what it holds inside:"
+        },
+        {
+          "type": "paragraph",
+          "text": "tensor([[ 1, 14350, 385, 4876, 27746, 5281, 304, 19235, 363, 278, 25305, 293, 16423, 292, 286, 728, 481, 29889, 12027, 7420, 920, 372, 9559, 29889, 32001]], device='cuda:0')"
+        },
+        {
+          "type": "paragraph",
+          "text": "This reveals the inputs that LLMs respond to, a series of integers as shown in Figure 2-4. Each one is the unique ID for a specific token (character, word, or part of a word). These IDs reference a table inside the tokenizer containing all the tokens it knows."
+        },
+        {
+          "type": "paragraph",
+          "text": "40 | Chapter 2: Tokens and Embeddings"
+        }
+      ]
+    },
+    {
+      "heading": null,
+      "heading_level": null,
+      "page_number": 39,
+      "slide_number": null,
+      "sheet_name": null,
+      "content": [
+        {
+          "type": "image",
+          "image_id": "img_0039_01",
+          "image_path": "/home/m-srihari/Desktop/HCL DEMO/RAG PIPELINE/output/images/doc_5a6cd39b8d9a_page39_img1.png",
+          "alt_text": null
+        },
+        {
+          "type": "paragraph",
+          "text": "Figure 2-4. A tokenizer processes the input prompt and prepares the actual input into the language model: a list of token IDs. The specific token IDs in the figure are just demonstrative."
+        },
+        {
+          "type": "paragraph",
+          "text": "If we want to inspect those IDs, we can use the tokenizer’s decode method to translate the IDs back into text that we can read:"
+        },
+        {
+          "type": "paragraph",
+          "text": "for id in input_ids[0]: print(tokenizer.decode(id)) This prints (each token is on a separate line):"
+        },
+        {
+          "type": "paragraph",
+          "text": "<s> Write an email apolog izing to Sarah for the trag ic garden ing m ish"
+        },
+        {
+          "type": "paragraph",
+          "text": "LLM Tokenization | 41"
+        }
+      ]
+    },
+    {
+      "heading": null,
+      "heading_level": null,
+      "page_number": 40,
+      "slide_number": null,
+      "sheet_name": null,
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "ap"
+        },
+        {
+          "type": "paragraph",
+          "text": ". Exp"
+        },
+        {
+          "type": "paragraph",
+          "text": "lain how it happened . <|assistant|>"
+        },
+        {
+          "type": "paragraph",
+          "text": "This is how the tokenizer broke down our input prompt. Notice the following:"
+        },
+        {
+          "type": "paragraph",
+          "text": "<s> ••The first token is ID 1 (), a special token indicating the beginning of the text. ••Some tokens are complete words (e.g., Write, an, email). ••Some tokens are parts of words (e.g., apolog, izing, trag, ic). ••Punctuation characters are their own token."
+        },
+        {
+          "type": "paragraph",
+          "text": "Notice how the space character does not have its own token. Instead, partial tokens (like “izing” and “ic”) have a special hidden character at their beginning that indicates that they’re connected with the token that precedes them in the text. Tokens without that special character are assumed to have a space before them."
+        },
+        {
+          "type": "paragraph",
+          "text": "On the output side, we can also inspect the tokens generated by the model by printing generation_output the  variable. This shows the input tokens as well as the output tokens (we’ll highlight the new tokens in bold):"
+        },
+        {
+          "type": "paragraph",
+          "text": "tensor([[ 1, 14350, 385, 4876, 27746, 5281, 304, 19235, 363, 278, 25305, 293, 16423, 292, 286, 728, 481, 29889, 12027, 7420, 920, 372, 9559, 29889, 32001, 3323, 622, 29901, 1619, 317, 3742, 406, 6225, 11763, 363, 278, 19906, 292, 341, 728, 481, 13, 13, 29928, 799]], device='cuda:0')"
+        },
+        {
+          "type": "paragraph",
+          "text": "'Sub' This shows us the model generated the token 3323, , followed by token 622, 'ject''Subject' . Together they formed the word . They were then followed by ':' token 29901, which is the colon ...and so on. Just like on the input side, we need the tokenizer on the output side to translate the token ID into the actual text. We do that using the tokenizer’s decode method. We can pass it an individual token ID or a list of them:"
+        },
+        {
+          "type": "paragraph",
+          "text": "42 | Chapter 2: Tokens and Embeddings"
+        }
+      ]
+    },
+    {
+      "heading": null,
+      "heading_level": null,
+      "page_number": 41,
+      "slide_number": null,
+      "sheet_name": null,
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "print(tokenizer.decode(3323)) print(tokenizer.decode(622)) print(tokenizer.decode([3323, 622])) print(tokenizer.decode(29901))"
+        },
+        {
+          "type": "paragraph",
+          "text": "This outputs:"
+        },
+        {
+          "type": "paragraph",
+          "text": "Sub ject Subject :"
+        },
+        {
+          "type": "paragraph",
+          "text": "How Does the Tokenizer Break Down Text?"
+        },
+        {
+          "type": "paragraph",
+          "text": "There are three major factors that dictate how a tokenizer breaks down an input prompt."
+        },
+        {
+          "type": "paragraph",
+          "text": "First, at model design time, the creator of the model chooses a tokenization method. Popular methods include byte pair encoding (BPE) (widely used by GPT models) and WordPiece (used by BERT). These methods are similar in that they aim to optimize an efficient set of tokens to represent a text dataset, but they arrive at it in different ways."
+        },
+        {
+          "type": "paragraph",
+          "text": "Second, after choosing the method, we need to make a number of tokenizer design choices like vocabulary size and what special tokens to use. More on this in “Compar‐ ing Trained LLM Tokenizers” on page 46."
+        },
+        {
+          "type": "paragraph",
+          "text": "Third, the tokenizer needs to be trained on a specific dataset to establish the best vocabulary it can use to represent that dataset. Even if we set the same methods and parameters, a tokenizer trained on an English text dataset will be different from another trained on a code dataset or a multilingual text dataset."
+        },
+        {
+          "type": "paragraph",
+          "text": "In addition to being used to process the input text into a language model, tokenizers are used on the output of the language model to turn the resulting token ID into the output word or token associated with it, as Figure 2-5 shows."
+        },
+        {
+          "type": "paragraph",
+          "text": "LLM Tokenization | 43"
+        }
+      ]
+    },
+    {
+      "heading": null,
+      "heading_level": null,
+      "page_number": 42,
+      "slide_number": null,
+      "sheet_name": null,
+      "content": [
+        {
+          "type": "image",
+          "image_id": "img_0042_01",
+          "image_path": "/home/m-srihari/Desktop/HCL DEMO/RAG PIPELINE/output/images/doc_5a6cd39b8d9a_page42_img1.png",
+          "alt_text": null
+        },
+        {
+          "type": "paragraph",
+          "text": "Figure 2-5. Tokenizers are also used to process the output of the model by converting the output token ID into the word or token associated with that ID."
+        },
+        {
+          "type": "paragraph",
+          "text": "Word Versus Subword Versus Character Versus Byte Tokens"
+        },
+        {
+          "type": "paragraph",
+          "text": "The tokenization scheme we just discussed is called subword tokenization. It’s the most commonly used tokenization scheme but not the only one. The four notable ways to tokenize are shown in Figure 2-6. Let’s go over them:"
+        },
+        {
+          "type": "paragraph",
+          "text": "Word tokens This approach was common with earlier methods like word2vec but is being used less and less in NLP. Its usefulness, however, led it to be used outside of NLP for use cases such as recommendation systems, as we’ll see later in the chapter."
+        },
+        {
+          "type": "paragraph",
+          "text": "One challenge with word tokenization is that the tokenizer may be unable to deal with new words that enter the dataset after the tokenizer was trained. This also results in a vocabulary that has a lot of tokens with minimal differences between them (e.g., apology, apologize, apologetic, apologist). This latter chal‐ lenge is resolved by subword tokenization as it has a token for apolog, and then suffix tokens (e.g., -y, -ize, -etic, -ist) that are common with many other tokens, resulting in a more expressive vocabulary."
+        },
+        {
+          "type": "paragraph",
+          "text": "Subword tokens This method contains full and partial words. In addition to the vocabulary expressivity mentioned earlier, another benefit of the approach is its ability to represent new words by breaking down the new token into smaller characters, which tend to be a part of the vocabulary."
+        },
+        {
+          "type": "paragraph",
+          "text": "44 | Chapter 2: Tokens and Embeddings"
+        }
+      ]
+    },
+    {
+      "heading": null,
+      "heading_level": null,
+      "page_number": 43,
+      "slide_number": null,
+      "sheet_name": null,
+      "content": [
+        {
+          "type": "image",
+          "image_id": "img_0043_01",
+          "image_path": "/home/m-srihari/Desktop/HCL DEMO/RAG PIPELINE/output/images/doc_5a6cd39b8d9a_page43_img1.png",
+          "alt_text": null
+        },
+        {
+          "type": "paragraph",
+          "text": "Figure 2-6. There are multiple methods of tokenization that break down the text to different sizes of components (words, subwords, characters, and bytes)."
+        },
+        {
+          "type": "paragraph",
+          "text": "Character tokens This is another method that can deal successfully with new words because it has the raw letters to fall back on. While that makes the representation easier to tokenize, it makes the modeling more difficult. Where a model with subword tokenization can represent “play” as one token, a model using character-level tokens needs to model the information to spell out “p-l-a-y” in addition to modeling the rest of the sequence."
+        },
+        {
+          "type": "paragraph",
+          "text": "Subword tokens present an advantage over character tokens in the ability to fit more text within the limited context length of a Transformer model. So with a model with a context length of 1,024, you may be able to fit about three times as much text using subword tokenization than using character tokens (subword tokens often average three characters per token)."
+        },
+        {
+          "type": "paragraph",
+          "text": "Byte tokens One additional tokenization method breaks down tokens into the individual bytes that are used to represent unicode characters. Papers like “CANINE: Pre- training an efficient tokenization-free encoder for language representation” out‐ line methods like this, which are also called “tokenization-free encoding.” Other works like “ByT5: Towards a token-free future with pre-trained byte-to-byte"
+        },
+        {
+          "type": "paragraph",
+          "text": "LLM Tokenization | 45"
+        }
+      ]
+    },
+    {
+      "heading": null,
+      "heading_level": null,
+      "page_number": 44,
+      "slide_number": null,
+      "sheet_name": null,
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "models” show that this can be a competitive method, especially in multilingual scenarios."
+        },
+        {
+          "type": "paragraph",
+          "text": "One distinction to highlight here: some subword tokenizers also include bytes as tokens in their vocabulary as the final building block to fall back to when they encounter characters they can’t otherwise represent. The GPT-2 and RoBERTa token‐ izers do this, for example. This doesn’t make them tokenization-free byte-level token‐ izers, because they don’t use these bytes to represent everything, only a subset, as we’ll see in the next section."
+        },
+        {
+          "type": "paragraph",
+          "text": "If you want to go deeper into tokenizers, they are discussed in more detail in Design‐ ing Large Language Model Applications."
+        },
+        {
+          "type": "paragraph",
+          "text": "Comparing Trained LLM Tokenizers"
+        },
+        {
+          "type": "paragraph",
+          "text": "We’ve pointed out earlier three major factors that dictate the tokens that appear within a tokenizer: the tokenization method, the parameters and special tokens we use to initialize the tokenizer, and the dataset the tokenizer is trained on. Let’s compare and contrast a number of actual, trained tokenizers to see how these choices change their behavior. This comparison will show us that newer tokenizers have changed their behavior to improve model performance, and we’ll also see how spe‐ cialized models (like code generation models, for example) often need specialized tokenizers."
+        },
+        {
+          "type": "paragraph",
+          "text": "We’ll use a number of tokenizers to encode the following text: text = \"\"\""
+        },
+        {
+          "type": "paragraph",
+          "text": "English and CAPITALIZATION"
+        },
+        {
+          "type": "paragraph",
+          "text": "🎵 鸟 show_tokens False None elif == >= else: two tabs:\" \" Three tabs: \"   \""
+        },
+        {
+          "type": "paragraph",
+          "text": "12.0*50=600"
+        },
+        {
+          "type": "paragraph",
+          "text": "\"\"\" This will allow us to see how each tokenizer deals with a number of different kinds of tokens:"
+        },
+        {
+          "type": "paragraph",
+          "text": "••Capitalization. ••Languages other than English. ••Emojis. ••Programming code with keywords and whitespaces often used for indentation (in languages like Python for example)."
+        },
+        {
+          "type": "paragraph",
+          "text": "46 | Chapter 2: Tokens and Embeddings"
+        }
+      ]
+    },
+    {
+      "heading": null,
+      "heading_level": null,
+      "page_number": 45,
+      "slide_number": null,
+      "sheet_name": null,
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "••Numbers and digits. ••Special tokens. These are unique tokens that have a role other than representing text. They include tokens that indicate the beginning of the text, or the end of the text (which is the way the model signals to the system that it has completed this generation), or other functions as we’ll see."
+        },
+        {
+          "type": "paragraph",
+          "text": "Let’s go from older to newer tokenizers to see how they tokenize this text and what that might say about the language model. We’ll tokenize the text, and then print each token with a color background color using this function:"
+        },
+        {
+          "type": "paragraph",
+          "text": "colors_list = [ '102;194;165', '252;141;98', '141;160;203', '231;138;195', '166;216;84', '255;217;47' ]"
+        },
+        {
+          "type": "paragraph",
+          "text": "def show_tokens(sentence, tokenizer_name): tokenizer = AutoTokenizer.from_pretrained(tokenizer_name) token_ids = tokenizer(sentence).input_ids for idx, t in enumerate(token_ids): print( f'\\x1b[0;30;48;2;{colors_list[idx % len(colors_list)]}m' + tokenizer.decode(t) + '\\x1b[0m', end=' ' )"
+        },
+        {
+          "type": "paragraph",
+          "text": "BERT base model (uncased) (2018)"
+        },
+        {
+          "type": "paragraph",
+          "text": "Link to the model on the HuggingFace model hub"
+        },
+        {
+          "type": "paragraph",
+          "text": "Tokenization method: WordPiece, introduced in “Japanese and Korean voice search”:"
+        },
+        {
+          "type": "paragraph",
+          "text": "Vocabulary size: 30,522"
+        },
+        {
+          "type": "paragraph",
+          "text": "Special tokens:"
+        },
+        {
+          "type": "paragraph",
+          "text": "unk_token [UNK] An unknown token that the tokenizer has no specific encoding for."
+        },
+        {
+          "type": "paragraph",
+          "text": "sep_token [SEP] A separator that enables certain tasks that require giving the model two texts (in these cases, the model is called a cross-encoder). One example is reranking, as we’ll see in Chapter 8."
+        },
+        {
+          "type": "paragraph",
+          "text": "pad_token [PAD] A padding token used to pad unused positions in the model’s input (as the model expects a certain length of input, its context-size)."
+        },
+        {
+          "type": "paragraph",
+          "text": "LLM Tokenization | 47"
+        }
+      ]
+    },
+    {
+      "heading": null,
+      "heading_level": null,
+      "page_number": 46,
+      "slide_number": null,
+      "sheet_name": null,
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "cls_token [CLS] A special classification token for classification tasks, as we’ll see in Chapter 4."
+        },
+        {
+          "type": "paragraph",
+          "text": "mask_token [MASK] A masking token used to hide tokens during the training process."
+        },
+        {
+          "type": "paragraph",
+          "text": "Tokenized text: [CLS]englishal##ization[UNK][UNK]show_token##sf e]"
+        },
+        {
+          "type": "table",
+          "header_row": [
+            "and",
+            "capital"
+          ],
+          "rows": []
+        },
+        {
+          "type": "table",
+          "header_row": [
+            "false",
+            "none"
+          ],
+          "rows": []
+        },
+        {
+          "type": "table",
+          "header_row": [
+            "eli",
+            "##f",
+            "= =",
+            "> = e",
+            "lse",
+            ":",
+            "two",
+            "tab",
+            "##s :",
+            "\" \"",
+            "three",
+            "tab",
+            "##s",
+            ":",
+            "\" \"",
+            "12 .",
+            "0 * 5",
+            "0 =",
+            "600",
+            "[SEP]"
+          ],
+          "rows": []
+        },
+        {
+          "type": "paragraph",
+          "text": "BERT was released in two major flavors: cased (where the capitalization is kept) and uncased (where all capital letters are first turned into small cap letters). With the uncased (and more popular) version of the BERT tokenizer, we notice the following:"
+        },
+        {
+          "type": "paragraph",
+          "text": "••The newline breaks are gone, which makes the model blind to information encoded in newlines (e.g., a chat log when each turn is in a new line). ••All the text is in lowercase. capital##ization ••The word “capitalization” is encoded as two subtokens:  . The ## characters are used to indicate this token is a partial token connected to the token that precedes it. This is also a method to indicate where the spaces are, as it ## is assumed tokens without  in front have a space before them. [UNK] ••The emoji and Chinese characters are gone and replaced with the  special token indicating an “unknown token.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "BERT base model (cased) (2018)"
+        },
+        {
+          "type": "paragraph",
+          "text": "Link to the model on the HuggingFace model hub"
+        },
+        {
+          "type": "paragraph",
+          "text": "Tokenization method: WordPiece"
+        },
+        {
+          "type": "paragraph",
+          "text": "Vocabulary size: 28,996"
+        },
+        {
+          "type": "paragraph",
+          "text": "Special tokens: Same as the uncased version"
+        },
+        {
+          "type": "paragraph",
+          "text": "Tokenized text:"
+        },
+        {
+          "type": "table",
+          "header_row": [
+            "##Z",
+            "##AT"
+          ],
+          "rows": []
+        },
+        {
+          "type": "table",
+          "header_row": [
+            "UNK]",
+            "[UNK]",
+            "show",
+            "_"
+          ],
+          "rows": []
+        },
+        {
+          "type": "paragraph",
+          "text": "[CLS]EnglishandCA##PI##TA##L##I##Z##AT##ION[UNK][UNK]show_token ##sF##als##eNoneel##if==>=else:twota##bs:\"\"Threeta##bs:\"\" 12.0*50=600[SEP]"
+        },
+        {
+          "type": "table",
+          "header_row": [
+            ":",
+            "two",
+            "ta"
+          ],
+          "rows": []
+        },
+        {
+          "type": "table",
+          "header_row": [
+            "##bs",
+            ":"
+          ],
+          "rows": []
+        },
+        {
+          "type": "table",
+          "header_row": [
+            "12 .",
+            "0",
+            "*",
+            "50",
+            "= 600",
+            "[SEP"
+          ],
+          "rows": []
+        },
+        {
+          "type": "paragraph",
+          "text": "The cased version of the BERT tokenizer differs mainly in including uppercase tokens."
+        },
+        {
+          "type": "table",
+          "header_row": [
+            "CA",
+            "##PI"
+          ],
+          "rows": []
+        },
+        {
+          "type": "paragraph",
+          "text": "CA##PI ••Notice how “CAPITALIZATION” is now represented as eight tokens: ##TA##L##I##Z##AT##ION ."
+        },
+        {
+          "type": "table",
+          "header_row": [
+            "##TA ##",
+            "L ##",
+            "I ##Z",
+            "##AT"
+          ],
+          "rows": []
+        },
+        {
+          "type": "paragraph",
+          "text": "48 | Chapter 2: Tokens and Embeddings"
+        }
+      ]
+    },
+    {
+      "heading": null,
+      "heading_level": null,
+      "page_number": 47,
+      "slide_number": null,
+      "sheet_name": null,
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "[CLS] ••Both BERT tokenizers wrap the input within a starting  token and a closing [SEP][CLS][SEP] token.  and  are utility tokens used to wrap the input text [CLS] and they serve their own purposes.  stands for classification as it’s a token [SEP] used at times for sentence classification.  stands for separator, as it’s used to separate sentences in some applications that require passing two sentences to a [SEP] model (For example, in Chapter 8, we will use a  token to separate the text of the query and a candidate result.)"
+        },
+        {
+          "type": "paragraph",
+          "text": "GPT-2 (2019)"
+        },
+        {
+          "type": "paragraph",
+          "text": "Link to the model on the HuggingFace model hub"
+        },
+        {
+          "type": "paragraph",
+          "text": "Tokenization method: Byte pair encoding (BPE), introduced in “Neural machine translation of rare words with subword units”."
+        },
+        {
+          "type": "paragraph",
+          "text": "Vocabulary size: 50,257 <|endoftext|> Special tokens: EN"
+        },
+        {
+          "type": "table",
+          "header_row": [
+            "Engli",
+            "sh an",
+            "d CAP",
+            "ITAL",
+            "IZ",
+            "ATIO"
+          ],
+          "rows": []
+        },
+        {
+          "type": "paragraph",
+          "text": "������"
+        },
+        {
+          "type": "table",
+          "header_row": [
+            "show",
+            "_ t ok",
+            "ens",
+            "False",
+            "None",
+            "el",
+            "if",
+            "==",
+            ">=",
+            "else",
+            ":",
+            "two",
+            "tabs",
+            ":\"",
+            "\"",
+            "Three",
+            "tabs",
+            ":",
+            "\"",
+            "\""
+          ],
+          "rows": []
+        },
+        {
+          "type": "paragraph",
+          "text": "show_tokensFalseNoneelif==>=else:twotabs:\"\"Threetabs:\"\""
+        },
+        {
+          "type": "paragraph",
+          "text": "12.0*50=600"
+        },
+        {
+          "type": "table",
+          "header_row": [
+            "12 . 0",
+            "* 50",
+            "= 600"
+          ],
+          "rows": []
+        },
+        {
+          "type": "paragraph",
+          "text": "With the GPT-2 tokenizer, we notice the following:"
+        },
+        {
+          "type": "paragraph",
+          "text": "••The newline breaks are represented in the tokenizer. ••Capitalization is preserved, and the word “CAPITALIZATION” is represented in four tokens. 🎵 鸟 ••The  characters are now represented by multiple tokens each. While we see � these tokens printed as the  character, they actually stand for different tokens. 🎵 For example, the  emoji is broken down into the tokens with token IDs 8582, 236, and 113. The tokenizer is successful in reconstructing the original character tokenizer.decode([8582, 236, from these tokens. We can see that by printing 113])🎵 , which prints out . ••The two tabs are represented as two tokens (token number 197 in that vocabu‐ lary) and the four spaces are represented as three tokens (number 220) with the final space being a part of the token for the closing quote character. ••The two tabs are represented as two tokens (token number 197 in that vocabu‐ lary) and the four spaces are represented as three tokens (number 220) with the final space being a part of the token for the closing quote character."
+        },
+        {
+          "type": "paragraph",
+          "text": "LLM Tokenization | 49"
+        }
+      ]
+    },
+    {
+      "heading": null,
+      "heading_level": null,
+      "page_number": 48,
+      "slide_number": null,
+      "sheet_name": null,
+      "content": [
+        {
+          "type": "image",
+          "image_id": "img_0048_01",
+          "image_path": "/home/m-srihari/Desktop/HCL DEMO/RAG PIPELINE/output/images/doc_5a6cd39b8d9a_page48_img1.png",
+          "alt_text": null
+        },
+        {
+          "type": "paragraph",
+          "text": "What is the significance of whitespace characters? These are important for models to understand or generate code. A model that uses a single token to represent four consecutive whitespace characters is more tuned to a Python code dataset. While a model can live with representing it as four different tokens, it does make the modeling more difficult as the model needs to keep track of the indentation level, which often leads to worse performance. This is an example of where tokenization choices can help the model improve on a certain task."
+        },
+        {
+          "type": "paragraph",
+          "text": "Flan-T5 (2022)"
+        },
+        {
+          "type": "paragraph",
+          "text": "Tokenization method: Flan-T5 uses a tokenizer implementation called SentencePiece, introduced in “SentencePiece: A simple and language independent subword tokenizer and detokenizer for neural text processing”, which supports BPE and the unigram language model (described in “Subword regularization: Improving neural network translation models with multiple subword candidates”)."
+        },
+        {
+          "type": "paragraph",
+          "text": "Vocabulary size: 32,100"
+        },
+        {
+          "type": "paragraph",
+          "text": "Special tokens:"
+        },
+        {
+          "type": "paragraph",
+          "text": "unk_token <unk> •• pad_token <pad> ••"
+        },
+        {
+          "type": "paragraph",
+          "text": "Tokenized text:"
+        },
+        {
+          "type": "table",
+          "header_row": [
+            "English",
+            "and",
+            "CA",
+            "PI",
+            "TAL",
+            "IZ",
+            "ATION",
+            "<unk>",
+            "<unk>",
+            "show",
+            "_",
+            "to",
+            "ken",
+            "s",
+            "Fal",
+            "s",
+            "e",
+            "None",
+            "e",
+            "l",
+            "if",
+            "=",
+            "=",
+            ">"
+          ],
+          "rows": []
+        },
+        {
+          "type": "paragraph",
+          "text": "EnglishandCAPITALIZATION<unk><unk>show_tokensFalseNoneelif==> =else:twotabs:\"\"Threetabs:\"\"12.0*50=600</s>"
+        },
+        {
+          "type": "table",
+          "header_row": [
+            "=",
+            "else",
+            ":",
+            "two",
+            "tab",
+            "s",
+            ":",
+            "\"",
+            "\" Three",
+            "tab",
+            "s",
+            ":",
+            "\" \"",
+            "12.",
+            "0",
+            "*",
+            "50",
+            "=",
+            "600",
+            "</s>"
+          ],
+          "rows": []
+        },
+        {
+          "type": "paragraph",
+          "text": "The Flan-T5 family of models use  the SentencePiece method. We notice the following:"
+        },
+        {
+          "type": "paragraph",
+          "text": "••No newline or whitespace tokens; this would make it challenging for the model to work with code. <unk> ••The emoji and Chinese characters are both replaced by the  token, making the model completely blind to them."
+        },
+        {
+          "type": "paragraph",
+          "text": "GPT-4 (2023)"
+        },
+        {
+          "type": "paragraph",
+          "text": "Tokenization method: BPE"
+        },
+        {
+          "type": "paragraph",
+          "text": "Vocabulary size: A little over 100,000"
+        },
+        {
+          "type": "paragraph",
+          "text": "Special tokens:"
+        },
+        {
+          "type": "paragraph",
+          "text": "50 | Chapter 2: Tokens and Embeddings"
+        }
+      ]
+    },
+    {
+      "heading": null,
+      "heading_level": null,
+      "page_number": 49,
+      "slide_number": null,
+      "sheet_name": null,
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "<|endoftext|> •• ••Fill in the middle tokens. These three tokens enable the LLM to generate a completion given not only the text before it but also considering the text after it. This method is explained in more detail in the paper “Efficient training of language models to fill in the middle”; its exact details are beyond the scope of this book. These special tokens are: <|fim_prefix|> —— <|fim_middle|> —— <|fim_suffix|> ——"
+        },
+        {
+          "type": "paragraph",
+          "text": "Tokenized text: E"
+        },
+        {
+          "type": "table",
+          "header_row": [
+            "Engli",
+            "sh and",
+            "CAPITAL",
+            "IZATION"
+          ],
+          "rows": []
+        },
+        {
+          "type": "table",
+          "header_row": [
+            "� � �",
+            "� � �"
+          ],
+          "rows": []
+        },
+        {
+          "type": "paragraph",
+          "text": "������"
+        },
+        {
+          "type": "table",
+          "header_row": [
+            "show",
+            "_tokens",
+            "False",
+            "None",
+            "elif",
+            "==",
+            ">=",
+            "else",
+            ":",
+            "two",
+            "tabs",
+            ":\"",
+            "",
+            "\"",
+            "Three",
+            "tabs",
+            ":",
+            "\"",
+            "",
+            "\""
+          ],
+          "rows": []
+        },
+        {
+          "type": "paragraph",
+          "text": "\""
+        },
+        {
+          "type": "table",
+          "header_row": [
+            "12 . 0",
+            "* 50",
+            "=",
+            "600"
+          ],
+          "rows": []
+        },
+        {
+          "type": "paragraph",
+          "text": "0"
+        },
+        {
+          "type": "paragraph",
+          "text": "The GPT-4 tokenizer behaves similarly to its ancestor, the GPT-2 tokenizer. Some differences are:"
+        },
+        {
+          "type": "paragraph",
+          "text": "••The GPT-4 tokenizer represents the four spaces as a single token. In fact, it has a specific token for every sequence of whitespaces up to a list of 83 whitespaces. elif ••The Python keyword  has its own token in GPT-4. Both this and the previ‐ ous point stem from the model’s focus on code in addition to natural language. ••The GPT-4 tokenizer uses fewer tokens to represent most words. Examples here include “CAPITALIZATION” (two tokens versus four) and “tokens” (one token versus three). ••Refer back to what we said about the GPT-2 tokenizer with regards to the Ł tokens."
+        },
+        {
+          "type": "paragraph",
+          "text": "StarCoder2 (2024)"
+        },
+        {
+          "type": "paragraph",
+          "text": "StarCoder2 is a 15-billion parameter model focused on generating code described in the paper “StarCoder 2 and the stack v2: The next generation”, which continues the work from the original StarCoder described in “StarCoder: May the source be with you!”."
+        },
+        {
+          "type": "paragraph",
+          "text": "Tokenization method: Byte pair encoding (BPE)"
+        },
+        {
+          "type": "paragraph",
+          "text": "Vocabulary size: 49,152"
+        },
+        {
+          "type": "paragraph",
+          "text": "Example special tokens:"
+        },
+        {
+          "type": "paragraph",
+          "text": "LLM Tokenization | 51"
+        }
+      ]
+    },
+    {
+      "heading": null,
+      "heading_level": null,
+      "page_number": 50,
+      "slide_number": null,
+      "sheet_name": null,
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "<|endoftext|> •• ••Fill in the middle tokens: <fim_prefix> —— <fim_middle> —— <fim_suffix> —— <fim_pad> —— ••When representing code, managing the context is important. One file might make a function call to a function that is defined in a different file. So the model needs some way of being able to identify code that is in different files in the same code repository, while making a distinction between code in different repos. That’s why StarCoder2 uses special tokens for the name of the repository and the filename: <filename> —— <reponame> —— <gh_stars> ——"
+        },
+        {
+          "type": "paragraph",
+          "text": "Tokenized text: EnglishandCAPITALIZATION"
+        },
+        {
+          "type": "table",
+          "header_row": [
+            "English",
+            "and C",
+            "APITAL",
+            "IZATION"
+          ],
+          "rows": []
+        },
+        {
+          "type": "table",
+          "header_row": [
+            "�",
+            "�",
+            "�",
+            "�",
+            "�"
+          ],
+          "rows": []
+        },
+        {
+          "type": "paragraph",
+          "text": "�����"
+        },
+        {
+          "type": "table",
+          "header_row": [
+            "show",
+            "_",
+            "tokens",
+            "False",
+            "None",
+            "elif",
+            "==",
+            ">=",
+            "else",
+            ":",
+            "two",
+            "tabs",
+            ":\"",
+            "",
+            "\"",
+            "Three",
+            "tabs",
+            ":",
+            "\"",
+            "",
+            "\""
+          ],
+          "rows": []
+        },
+        {
+          "type": "paragraph",
+          "text": "show_tokensFalseNoneelif==>=else:twotabs:\" \"Threetabs:\" \""
+        },
+        {
+          "type": "table",
+          "header_row": [
+            "1",
+            "2",
+            ".",
+            "0",
+            "*",
+            "5",
+            "0 =",
+            "6 0",
+            "0"
+          ],
+          "rows": []
+        },
+        {
+          "type": "paragraph",
+          "text": "12.0*50=600"
+        },
+        {
+          "type": "paragraph",
+          "text": "This is an encoder that focuses on code generation:"
+        },
+        {
+          "type": "paragraph",
+          "text": "••Similar to GPT-4, it encodes the list of whitespaces as a single token. ••A major difference here to everything we’ve seen so far is that each digit is 600 assigned its own token (so 600 becomes   ). The hypothesis here is that this would lead to better representation of numbers and mathematics. In GPT-2, for example, the number 870 is represented as a single token. But 871 is represented 871 as two tokens ( and ). You can intuitively see how that might be confusing to the model and how it represents numbers."
+        },
+        {
+          "type": "paragraph",
+          "text": "Galactica"
+        },
+        {
+          "type": "paragraph",
+          "text": "The Galactica model described in “Galactica: A large language model for science” is focused on scientific knowledge and is trained on many scientific papers, reference materials, and knowledge bases. It pays extra attention to tokenization that makes it more sensitive to the nuances of the dataset it’s representing. For example, it includes"
+        },
+        {
+          "type": "paragraph",
+          "text": "52 | Chapter 2: Tokens and Embeddings"
+        }
+      ]
+    },
+    {
+      "heading": null,
+      "heading_level": null,
+      "page_number": 51,
+      "slide_number": null,
+      "sheet_name": null,
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "special tokens for citations, reasoning, mathematics, amino acid sequences, and DNA sequences."
+        },
+        {
+          "type": "paragraph",
+          "text": "Tokenization method: Byte pair encoding (BPE)"
+        },
+        {
+          "type": "paragraph",
+          "text": "Vocabulary size: 50,000"
+        },
+        {
+          "type": "paragraph",
+          "text": "Special tokens:"
+        },
+        {
+          "type": "paragraph",
+          "text": "<s> •• <pad> •• </s> •• <unk> •• ••References: Citations are wrapped within the two special tokens: [START_REF] —— [END_REF] —— Recurrent neural net ——One example of usage from the paper is: works, long short-term memory [START_REF]Long Short-Term Memory, Hochreiter[END_REF]"
+        },
+        {
+          "type": "paragraph",
+          "text": "••Step-by-step reasoning: <work> —— is an interesting token that the model uses for chain-of-thought rea‐ soning."
+        },
+        {
+          "type": "paragraph",
+          "text": "Tokenized text: EnglishandCAPITALIZATION"
+        },
+        {
+          "type": "table",
+          "header_row": [
+            "English",
+            "and",
+            "CAP",
+            "ITAL",
+            "IZATION"
+          ],
+          "rows": []
+        },
+        {
+          "type": "table",
+          "header_row": [
+            "�",
+            "�",
+            "�",
+            "�",
+            "�",
+            "�"
+          ],
+          "rows": []
+        },
+        {
+          "type": "paragraph",
+          "text": "�������"
+        },
+        {
+          "type": "table",
+          "header_row": [
+            "show",
+            "_",
+            "token",
+            "s False",
+            "None",
+            "elif",
+            "==",
+            ">",
+            "=",
+            "else",
+            ":",
+            "two",
+            "t",
+            "abs",
+            ":",
+            "\"",
+            "",
+            "\"",
+            "Three",
+            "t",
+            "abs",
+            ":",
+            "\"",
+            "",
+            "\""
+          ],
+          "rows": []
+        },
+        {
+          "type": "paragraph",
+          "text": "show_tokensFalseNoneelif==>=else:twotabs:\" \"Threetabs:\" \""
+        },
+        {
+          "type": "table",
+          "header_row": [
+            "1",
+            "2",
+            ".",
+            "0",
+            "*",
+            "5",
+            "0 =",
+            "6 0",
+            "0"
+          ],
+          "rows": []
+        },
+        {
+          "type": "paragraph",
+          "text": "12.0*50=600"
+        },
+        {
+          "type": "paragraph",
+          "text": "The Galactica tokenizer behaves similar to StarCoder2 in that it has code in mind. It also encodes whitespaces in the same way: assigning a single token to sequences of whitespace of different lengths. It differs in that it also does that for tabs, though. So from all the tokenizers we’ve seen so far, it’s the only one that assigns a single token to '\\t\\t' the string made up of two tabs ()."
+        },
+        {
+          "type": "paragraph",
+          "text": "Phi-3 (and Llama 2)"
+        },
+        {
+          "type": "paragraph",
+          "text": "The Phi-3 model we look at in this book reuses the tokenizer of Llama 2 yet adds a number of special tokens."
+        },
+        {
+          "type": "paragraph",
+          "text": "LLM Tokenization | 53"
+        }
+      ]
+    }
+  ]
+}

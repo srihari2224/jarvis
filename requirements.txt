@@ -1,0 +1,37 @@
+# Single install target for the Render backend service: the FastAPI
+# gateway plus the RAG PIPELINE ingestion/retrieval code it imports.
+# Kept here at the repo root because Render installs from one file.
+# Local dev can keep using the two split files.
+
+# --- FastAPI gateway (backend/) ---
+fastapi>=0.115,<1.0
+uvicorn[standard]>=0.32,<1.0
+pydantic>=2.9,<3.0
+pydantic-settings>=2.6,<3.0
+python-multipart>=0.0.12,<1.0
+
+# --- Ingestion: parsing ---
+pdfplumber>=0.11.9
+pytesseract>=0.3.10
+img2table>=1.4.1
+python-docx>=1.1.2
+openpyxl>=3.1.5
+pandas>=2.2.3
+python-pptx>=1.0.2
+
+# --- Object storage (Neon S3-protocol) ---
+boto3>=1.35.0
+
+# --- LLM (Groq) ---
+groq>=0.11.0
+
+# --- Embeddings (custom HTTP endpoint) ---
+requests>=2.32.0
+
+# --- Neon Postgres + pgvector ---
+psycopg[binary]>=3.2.0
+pgvector>=0.3.6
+
+# --- Cross-cutting ---
+pydantic>=2.9.0
+python-dotenv>=1.0.1

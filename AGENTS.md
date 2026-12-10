@@ -141,12 +141,33 @@ HCL DEMO/
 │   ├── qa_engineer/
 │   └── devops_engineer/
 ├── orchestration/          LangGraph graph wiring the agents above together
-├── rag/                    ingestion + retrieval layer (FR-02)
-│   ├── ingest.py            chunk + embed documents into the vector store
-│   └── retriever.py         semantic search entrypoint used by every agent
+├── rag/                    ingestion + retrieval layer (FR-02), built one
+│                           stage at a time — see PROJECT_STATUS.md for
+│                           which files exist right now
+│   ├── parse_documents.py  Stage 1: load+parse (pdfplumber for PDF, pandas
+│   │                        for Excel, plain read for Markdown) — one .md
+│   │                        per input file into output_parsed_docs/
+│   ├── caption_images.py    captions images with no existing nearby
+│   │                         caption — written, not run on current test
+│   │                         data (its figures already have captions)
+│   ├── llm_client.py         single LLM call wrapper (OpenAI/Azure OpenAI),
+│   │                          also hosts embed_texts() for Stage 3
+│   ├── chunk_documents.py    Stage 2: splits parsed .md into chunks, one
+│   │                          JSON per source into output_chunks/
+│   └── embedding.py           Stage 3: embeds chunks via OpenAI's API (not
+│                                local sentence-transformers — see tech
+│                                stack note on transformers/torchvision).
+│                                Store/Retrieve stages not built yet.
 ├── governance/             validation rules + audit log + approval workflow (FR-09–FR-11)
-├── data/                   synthetic sample docs: coding standards, architecture
-│                           guidelines, API catalogs, prior incidents — NOT real data
+├── data_sources/           pipeline data, split by stage so each step's
+│                           output is human-inspectable before the next:
+│   ├── input_docs/          raw files dropped in by the user (PDF/Excel/MD)
+│   ├── output_parsed_docs/   parse_documents.py output — one .md per input
+│   │                          file, YAML-style front matter + Markdown body
+│   ├── output_chunks/        chunk_documents.py output — one .json per
+│   │                          source, list of {chunk_id, text, metadata}
+│   └── output_embeddings/    embedding.py output — same shape as
+│                               output_chunks/, plus an embedding vector
 └── evaluation/             scripts producing the Evaluation Report (groundedness,
                             code quality, security findings, MTTR-style metrics)
 ```
@@ -158,12 +179,36 @@ this is the default so every skill can assume it):
 - **Agent framework**: LangGraph (stateful multi-agent graph) on top of
   LangChain
 - **LLM**: Azure OpenAI / OpenAI GPT models behind a single `llm_client`
-  wrapper in `agents/common/llm.py` — never call the SDK directly from an
+  wrapper in `rag/llm_client.py` — never call the SDK directly from an
   agent, so the model is swappable in one place
-- **Vector store**: ChromaDB, local/embedded for the demo (interface
-  abstracted in `rag/retriever.py` so Pinecone/Azure AI Search/FAISS can
-  swap in without touching callers)
-- **Relational store**: PostgreSQL for tasks, approvals, and audit logs
+- **No local `transformers` model loading on this machine.** Confirmed
+  (not assumed) that loading *any* real transformers model — text or
+  vision — crashes with the same torchvision error as Docling. This rules
+  out local sentence-transformers embeddings, local HF classifier models
+  (e.g. a fine-tuned CodeBERT vulnerability detector), and anything else
+  that loads transformers model weights directly. Use an API instead
+  (OpenAI/Azure OpenAI, or Hugging Face's hosted Inference API) for
+  anything needing a model's actual weights.
+- **Embeddings**: OpenAI's embeddings API (`text-embedding-3-small`) via
+  `rag/llm_client.py`, for the reason above — not local
+  sentence-transformers as originally planned.
+- **Document parsing**: pdfplumber (open source, local, no API) for PDF —
+  swapped from Docling, whose torch/torchvision dependency fails to load on
+  this machine's Python 3.14 (not a version-pinning issue, confirmed).
+  Less layout-aware on complex multi-column tables than Docling, but no
+  torch dependency, so it actually runs. Plain read for Markdown,
+  `pandas`/`openpyxl` for Excel.
+- **Vector store**: Neon (serverless Postgres + `pgvector`) — user decision
+  2026-12-07, not yet implemented (Stage 4 of the RAG pipeline). Cloud-
+  hosted, so this is a deliberate trade against the local-demo scope
+  boundary below — needs a Neon connection string + internet at demo time.
+  Interface still abstracted in `rag/retriever.py` so this can swap to
+  Chroma/Pinecone/Azure AI Search without touching callers.
+- **Observability**: LangSmith tracing (`langchain-agent-tracing` skill)
+  across every agent/orchestration call — this is how FR-11 is implemented,
+  not a hand-rolled logging layer
+- **Relational store**: same Neon Postgres instance (tasks, approvals,
+  audit logs) — one database for both vectors and app state
 - **Frontend**: Next.js + TypeScript + Tailwind
 - **Containerization**: Docker Compose (api, web, postgres, chroma)
 
@@ -221,17 +266,81 @@ overwriting the relevant section rather than appending to it, whenever
 build state changes or a non-obvious decision gets made. Detailed history
 of what changed and when lives in `git log`, not in this file.
 
+## Build process — strictly incremental, one step at a time
+
+- Implement **one file (or one clearly scoped unit) per turn** — never a
+  whole skill's file list in one pass, even if the skill spec lists five
+  files. Build the one the user named, stop, show it.
+- After each step, stop and let the user verify before touching the next
+  file — do not chain straight into "and since I'm here, I'll also build
+  X." Momentum is not permission.
+- If a step naturally requires a prerequisite (e.g. a loader needs sample
+  data to load), say so and ask before creating it — don't silently
+  scaffold the prerequisite and keep going.
+- This overrides any instinct to "finish the feature properly" in one go —
+  the user is learning/reviewing each piece, not just waiting for a final
+  result.
+
+## Check for a real existing resource before hand-authoring one
+
+Before proposing to invent synthetic content from scratch (sample
+datasets, document collections, reference architectures, policy text),
+web-search for whether a real, free, open-source equivalent already
+exists — Hugging Face Datasets, official project/standards-body repos
+(e.g. OWASP, GitHub's own template repos), public company engineering
+handbooks (GitLab's is openly published). Prefer grounding the knowledge
+base in real public documents with a stated license over inventing
+content, when a suitable one exists — cite the source and its license
+when adopting one. Only fall back to hand-authoring when no real
+equivalent can be found (user pushback 2026-12-07 — see PROJECT_STATUS.md
+decisions log).
+
 ## Working conventions
 
 - Keep this file and `AGENTS.md` in sync — they carry the same rules for
   different readers (Claude Code vs. any other AI agent). Update both when
   requirements change.
-- `skills/<name>/SKILL.md` are **build specs for a component of the product
-  we are shipping**, not behavior scripts for the coding assistant. Each one
-  must say: where the component lives in the repo, its tech choice, its
-  request/response contract, and its core implementation logic — enough
-  that following it produces working code for that capability. Keep this
-  file for standing rules that apply everywhere, not component specs.
+- `skills/<name>/SKILL.md` files exist but are **parked, not actively used**
+  to guide the build right now (user pushback 2026-12-07 — see
+  PROJECT_STATUS.md decisions log). Build directly from this file and
+  conversation context instead. Don't expand or reference them until told
+  otherwise.
 - Every generated artifact (code, architecture recommendation, doc) should
   be traceable to what it was grounded in, and routed through human review
   before being treated as final (FR-09–FR-11).
+- Minimal inline comments in code — a short docstring on a function/module
+  stating intent is fine; comments scattered between lines of logic are
+  not (user feedback 2026-12-07). Prefer clear function/variable names
+  over narrating what a line does.
+- No premature scaffolding of future structure (e.g. an `agents/` folder)
+  before that component is actually being built this turn — even if
+  something small needs a home now, put it where it's actually used (e.g.
+  `rag/llm_client.py` for an LLM call needed only by the RAG pipeline),
+  not in a folder reserved for a future capability.
+
+## Reference — advanced RAG techniques (parked for later discussion)
+
+User shared a reference diagram (the well-known "Advanced RAG" architecture
+map). Not yet decided which of these to adopt — parked here as vocabulary
+for a future discussion, not a commitment to build any of it:
+
+- **Query construction** — Text-to-SQL (relational DBs), Text-to-Cypher
+  (graph DBs), self-query retriever (auto-generate metadata filters from a
+  question, for vector DBs).
+- **Query translation** — query decomposition (multi-query, step-back,
+  RAG-Fusion: break one question into sub-questions), HyDE (generate a
+  hypothetical answer first, embed that instead of the raw question).
+- **Routing** — logical routing (LLM picks which DB to query), semantic
+  routing (embed the question, pick a prompt/path by similarity).
+- **Indexing** — chunk optimization (semantic splitter), multi-representation
+  indexing (store a summary, retrieve the full doc), specialized embeddings
+  (fine-tuned or ColBERT-style), hierarchical indexing (RAPTOR — cluster +
+  summarize at multiple abstraction levels).
+- **Retrieval** — re-ranking (RankGPT, RAG-Fusion), CRAG (re-retrieve or
+  pull from a new source if retrieved docs score as irrelevant).
+- **Generation** — active retrieval / Self-RAG / RRR (use generation
+  quality to decide whether to re-retrieve or re-write the query).
+
+Our current build (parse → chunk → embed → Chroma → retrieve) is the
+simplest possible version of the bottom path in that diagram (Vectorstore
+→ Documents → Answer) — none of the above is built yet.

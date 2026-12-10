@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.chroma/
+
+# Source PDFs/Excel may be copyrighted or large; parsed output is derived/regenerable
+data_sources/input_docs/*
+!data_sources/input_docs/.gitkeep
+data_sources/output_parsed_docs/*
+!data_sources/output_parsed_docs/.gitkeep
+data_sources/output_chunks/*
+!data_sources/output_chunks/.gitkeep
