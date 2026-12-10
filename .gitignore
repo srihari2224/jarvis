@@ -11,3 +11,10 @@ data_sources/output_parsed_docs/*
 !data_sources/output_parsed_docs/.gitkeep
 data_sources/output_chunks/*
 !data_sources/output_chunks/.gitkeep
+
+# Pipeline writes real uploaded papers, extracted page images, and parsed
+# JSON here (see backend/api/routes_papers.py UPLOAD_DIR, RAG PIPELINE/
+# ingestion/run.py). All of it is either a user's uploaded copyrighted
+# document or derived from one — must never land in the public repo.
+data_sources/output/*
+!data_sources/output/.gitkeep

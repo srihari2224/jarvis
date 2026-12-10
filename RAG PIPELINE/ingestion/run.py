@@ -16,6 +16,7 @@ import json
 import sys
 from pathlib import Path
 
+import dns_workaround  # noqa: F401  — must patch socket before network imports
 from dotenv import load_dotenv
 
 load_dotenv(Path(__file__).parent.parent / ".env")
