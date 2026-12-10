@@ -1,0 +1,22 @@
+# Dependencies and build output
+node_modules/
+dist/
+
+# Environment files (keep the example)
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+__pycache__/
+
+# Backend data
+backend/data/
+
+# Logs and OS files
+*.log
+.DS_Store
+
+# Design reference (not part of the app)
+frontend/design/
